@@ -2,7 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { SITE_CONFIG } from '../../../../content/config';
-import { Aparecer, Autoevaluacion, BotonWA, Cabecera, Comparador } from '../../../../components/servicios/interactivos';
+import { Aparecer, BotonWA, Cabecera, Comparador, QueTePasa, type OpcionMolestia } from '../../../../components/servicios/interactivos';
+import { FloatingWhatsAppButton } from '../../../../components/common/FloatingWhatsAppButton';
 
 /*
  * Página de servicio: cirugía de hernia (inguinal, umbilical, abdominal).
@@ -110,12 +111,43 @@ const ANCHO = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8';
 
 /* ---------- contenido ---------- */
 
-const SINTOMAS = [
-  'Tengo una bolita en la ingle o en el ombligo.',
-  'Me da un tirón al estirarme o agacharme.',
-  'Me molesta al cargar o al hacer fuerza.',
-  'La acomodo con la mano y vuelve a salir.',
-  'Un médico ya me dijo que es hernia.',
+const OPCIONES: OpcionMolestia[] = [
+  {
+    id: 'ingle',
+    etiqueta: 'Tengo una bolita en la ingle',
+    texto: (
+      <>
+        <Confirmar>Suele ser una hernia inguinal.</Confirmar> En tu valoración te dice qué tipo es, si se opera y cuándo conviene.
+      </>
+    ),
+    mensaje: `${MENSAJE} Tengo una bolita en la ingle.`,
+  },
+  {
+    id: 'ombligo',
+    etiqueta: 'Tengo una bolita en el ombligo',
+    texto: (
+      <>
+        <Confirmar>Suele ser una hernia umbilical.</Confirmar> En tu valoración te dice qué tipo es, si se opera y cuándo conviene.
+      </>
+    ),
+    mensaje: `${MENSAJE} Tengo una bolita en el ombligo.`,
+  },
+  {
+    id: 'cargar',
+    etiqueta: 'Me duele al cargar o hacer fuerza',
+    texto: <Confirmar>Te dice qué cuidar mientras tanto y cuándo conviene operarte para volver a cargar sin miedo.</Confirmar>,
+    mensaje: `${MENSAJE} Me duele al cargar o hacer fuerza.`,
+  },
+  {
+    id: 'diagnostico',
+    etiqueta: 'Ya me dijeron que es hernia',
+    texto: (
+      <>
+        Lleva tus estudios si los tienes. Sales sabiendo cómo sería la cirugía, dónde <Confirmar>y cuánto cuesta.</Confirmar>
+      </>
+    ),
+    mensaje: `${MENSAJE} Ya me dijeron que es hernia.`,
+  },
 ];
 
 const FALLAS = [
@@ -183,7 +215,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
 export default function CirugiaDeHerniaPage() {
   return (
     <>
-      <Cabecera telefono={TEL} mensaje={MENSAJE} />
+      <Cabecera />
 
       <main className="overflow-x-clip text-[17px] leading-[1.7] md:text-[18px]">
         {/* ============ PRIMERA PANTALLA ============ */}
@@ -269,14 +301,7 @@ export default function CirugiaDeHerniaPage() {
               </p>
             </Aparecer>
             <Aparecer retraso={120}>
-              <Autoevaluacion
-                sintomas={SINTOMAS}
-                telefono={TEL}
-                mensaje={MENSAJE}
-                textoBoton="Agendar mi valoración"
-                source="hernia_autoevaluacion"
-                detalle="En una valoración sales sabiendo si tu hernia se tiene que operar y cuándo."
-              />
+              <QueTePasa opciones={OPCIONES} telefono={TEL} mensajeGeneral={MENSAJE} source="hernia_que_te_pasa" />
             </Aparecer>
           </div>
         </section>
@@ -602,6 +627,9 @@ export default function CirugiaDeHerniaPage() {
           </Aparecer>
         </section>
       </main>
+
+      {/* ============ BOTÓN FLOTANTE (escritorio; se esconde si hay otro a la vista) ============ */}
+      <FloatingWhatsAppButton phone={TEL} message={MENSAJE} label="¿Dudas? Escríbele al Dr. Parra" source="hernia_flotante" soloEscritorio />
 
       {/* ============ BARRA FIJA EN CELULAR ============ */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[var(--linea)] bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">

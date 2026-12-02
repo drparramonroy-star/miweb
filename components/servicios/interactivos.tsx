@@ -96,82 +96,116 @@ export function IconoWhatsApp({ className = '' }: { className?: string }) {
   );
 }
 
-/* ---------- Autoevaluación: «¿Te pasa esto?» ---------- */
-export function Autoevaluacion({
-  sintomas,
-  telefono,
-  mensaje,
-  textoBoton,
-  source,
-  detalle = 'En una valoración sales sabiendo si tu vesícula se tiene que operar.',
-}: {
-  sintomas: string[];
-  telefono: string;
+/* ---------- «¿Qué es lo que más te molesta?»: eliges una y ves el mensaje que le vas a mandar ---------- */
+export type OpcionMolestia = {
+  id: string;
+  /** Lo que se lee en el botón, en primera persona. */
+  etiqueta: string;
+  /** Lo que revisa el Dr. Parra en ese caso (2 renglones). */
+  texto: React.ReactNode;
+  /** Mensaje completo de WhatsApp: el del tema + lo que eligió. */
   mensaje: string;
-  textoBoton: string;
+};
+
+export function QueTePasa({
+  opciones,
+  telefono,
+  mensajeGeneral,
+  source,
+  textoBoton = 'Enviar por WhatsApp',
+}: {
+  opciones: OpcionMolestia[];
+  telefono: string;
+  mensajeGeneral: string;
   source: string;
-  /** Segundo renglón del resultado: cambia por tema. */
-  detalle?: string;
+  textoBoton?: string;
 }) {
-  const [marcados, setMarcados] = useState<boolean[]>(sintomas.map(() => false));
-  const total = marcados.filter(Boolean).length;
-  // El evento sale después de actualizar el estado (nunca dentro del setState).
-  const tocado = useRef(false);
-  useEffect(() => {
-    if (tocado.current) pushEvent('autoevaluacion', { tema: source, marcados: total });
-  }, [total, source]);
-  const alternar = (i: number) => {
-    setMarcados((prev) => prev.map((m, j) => (j === i ? !m : m)));
-    tocado.current = true;
+  const [elegida, setElegida] = useState<string | null>(null);
+  const resultado = useRef<HTMLDivElement>(null);
+  const opcion = opciones.find((o) => o.id === elegida) ?? null;
+
+  const elegir = (id: string) => {
+    setElegida(id);
+    pushEvent('que_te_pasa', { tema: source, opcion: id });
   };
+
+  // En celular el resultado queda abajo de las opciones: lo acercamos sin brincos.
+  useEffect(() => {
+    if (!elegida || !resultado.current) return;
+    const r = resultado.current.getBoundingClientRect();
+    if (r.bottom > window.innerHeight) resultado.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [elegida]);
+
   return (
-    <div className="rounded-2xl border border-[var(--linea)] bg-white p-5 shadow-[0_20px_60px_-30px_rgba(14,36,51,0.35)] md:p-8">
-      <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[var(--acento)]">Toca lo que te pasa</p>
-      <ul className="mt-5 grid gap-3">
-        {sintomas.map((s, i) => (
-          <li key={s}>
+    <div className="rounded-2xl border border-[var(--linea)] bg-white p-5 shadow-[0_20px_60px_-30px_rgba(14,36,51,0.35)] md:p-7">
+      <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[var(--acento)]">Cuéntanos qué te pasa</p>
+      <p className="mt-2 text-[21px] font-extrabold leading-snug text-[var(--tinta)]">¿Qué es lo que más te molesta?</p>
+
+      <div role="radiogroup" aria-label="¿Qué es lo que más te molesta?" className="mt-5 grid gap-2.5 sm:grid-cols-2">
+        {opciones.map((o) => {
+          const activa = o.id === elegida;
+          return (
             <button
+              key={o.id}
               type="button"
-              onClick={() => alternar(i)}
-              aria-pressed={marcados[i]}
-              className={`flex w-full items-start gap-3.5 rounded-xl border-2 px-4 py-3.5 text-left text-[16px] leading-snug transition-all duration-200 ${
-                marcados[i]
-                  ? 'border-[var(--acento)] bg-[var(--acento-suave)] text-[var(--tinta)]'
-                  : 'border-[var(--linea)] bg-white text-[var(--texto)] hover:border-[var(--acento)]/50'
+              role="radio"
+              aria-checked={activa}
+              onClick={() => elegir(o.id)}
+              className={`group flex min-h-[64px] items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left text-[15.5px] font-semibold leading-snug transition-all duration-200 ${
+                activa
+                  ? 'border-[var(--acento)] bg-[var(--acento)] text-white shadow-[0_10px_24px_-12px_rgba(11,124,142,0.8)]'
+                  : 'border-[var(--linea)] bg-[var(--hueso)] text-[var(--tinta)] hover:-translate-y-0.5 hover:border-[var(--acento)]/60 hover:bg-white'
               }`}
             >
+              {o.etiqueta}
               <span
-                className={`mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md border-2 transition-colors ${
-                  marcados[i] ? 'border-[var(--acento)] bg-[var(--acento)] text-white' : 'border-slate-300'
-                }`}
                 aria-hidden="true"
+                className={`flex h-6 w-6 flex-none items-center justify-center rounded-full text-sm transition-all ${
+                  activa ? 'bg-white text-[var(--acento)]' : 'bg-white text-[var(--suave)] group-hover:text-[var(--acento)]'
+                }`}
               >
-                {marcados[i] && (
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3.5">
-                    <path d="M5 12l5 5L19 7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
+                {activa ? '✓' : '→'}
               </span>
-              {s}
             </button>
-          </li>
-        ))}
-      </ul>
-      <div
-        className={`grid transition-all duration-300 ${total > 0 ? 'mt-6 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
-        aria-live="polite"
-      >
-        <div className="overflow-hidden">
-          <div className="rounded-2xl bg-[var(--tinta)] p-5 text-white md:p-6">
-            <p className="text-lg font-bold">
-              {total >= 2
-                ? `Marcaste ${total}. No tienes que seguir viviendo así.`
-                : 'Con una que te pase seguido, ya vale la pena saber qué tienes.'}
-            </p>
-            <p className="mt-1 text-slate-200">{detalle}</p>
-            <BotonWA telefono={telefono} mensaje={mensaje} texto={textoBoton} source={source} variante="claro" className="mt-4 w-full" />
+          );
+        })}
+      </div>
+
+      <div ref={resultado} aria-live="polite" className="scroll-mb-24">
+        {opcion ? (
+          <div key={opcion.id} className="mt-5 animate-[entrar_.4s_ease-out_both] rounded-2xl bg-[var(--tinta)] p-5 text-white md:p-6">
+            <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#7FD3E0]">Lo que revisa el Dr. Parra</p>
+            <p className="mt-2 text-[16px] leading-snug text-slate-100">{opcion.texto}</p>
+
+            <p className="mt-5 text-[13px] font-bold text-slate-300">Tu mensaje, ya escrito:</p>
+            <div className="mt-2 rounded-2xl rounded-tr-sm bg-[#DCF8C6] px-4 py-3 text-[15px] leading-snug text-[#1F2C34] shadow-sm">
+              {opcion.mensaje}
+            </div>
+
+            <BotonWA
+              telefono={telefono}
+              mensaje={opcion.mensaje}
+              texto={textoBoton}
+              source={`${source}_${opcion.id}`}
+              variante="claro"
+              sinFlecha
+              className="mt-4 w-full"
+            />
           </div>
-        </div>
+        ) : (
+          <p className="mt-5 text-[15px] leading-snug text-[var(--suave)]">
+            Elige una y te decimos qué revisa el Dr. Parra en tu caso.{' '}
+            <a
+              href={`https://wa.me/${telefono.replace(/\D/g, '')}?text=${encodeURIComponent(mensajeGeneral)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick(`${source}_directo`)}
+              className="whitespace-nowrap font-bold text-[var(--acento)] underline underline-offset-4"
+            >
+              O escríbele directo →
+            </a>
+          </p>
+        )}
       </div>
     </div>
   );
@@ -239,8 +273,10 @@ export function Comparador({
   );
 }
 
-/* ---------- Cabecera propia de las páginas de servicio ---------- */
-export function Cabecera({ telefono, mensaje }: { telefono: string; mensaje: string }) {
+/* ---------- Cabecera propia de las páginas de servicio ----------
+ * Sin botón de WhatsApp: en escritorio lo hace el botón flotante (que se esconde cuando hay
+ * otro botón a la vista) y en celular la barra fija de abajo. */
+export function Cabecera() {
   const [abajo, setAbajo] = useState(false);
   useEffect(() => {
     const f = () => setAbajo(window.scrollY > 480);
@@ -248,7 +284,6 @@ export function Cabecera({ telefono, mensaje }: { telefono: string; mensaje: str
     window.addEventListener('scroll', f, { passive: true });
     return () => window.removeEventListener('scroll', f);
   }, []);
-  const url = `https://wa.me/${telefono.replace(/\D/g, '')}?text=${encodeURIComponent(mensaje)}`;
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
@@ -262,17 +297,6 @@ export function Cabecera({ telefono, mensaje }: { telefono: string; mensaje: str
             <span className="block text-[15px] font-extrabold text-[var(--tinta)]">Dr. Jorge Parra</span>
             <span className="block text-xs text-[var(--suave)]">Cirujano general · Tepic y Vallarta</span>
           </span>
-        </a>
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackWhatsAppClick('cabecera')}
-          className={`hidden items-center gap-2 rounded-xl bg-[var(--acento)] px-4 py-2.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[var(--acento-fuerte)] md:inline-flex ${
-            abajo ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
-          }`}
-        >
-          <IconoWhatsApp className="h-4 w-4" /> Agenda tu valoración
         </a>
       </div>
     </header>

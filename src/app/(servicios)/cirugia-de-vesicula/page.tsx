@@ -2,7 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { SITE_CONFIG } from '../../../../content/config';
-import { Aparecer, Autoevaluacion, BotonWA, Cabecera, Comparador } from '../../../../components/servicios/interactivos';
+import { Aparecer, BotonWA, Cabecera, Comparador, QueTePasa, type OpcionMolestia } from '../../../../components/servicios/interactivos';
+import { FloatingWhatsAppButton } from '../../../../components/common/FloatingWhatsAppButton';
 
 /*
  * Página de servicio: cirugía de vesícula.
@@ -110,12 +111,41 @@ const ANCHO = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8';
 
 /* ---------- contenido ---------- */
 
-const SINTOMAS = [
-  'Comes verduras con pollo y aun así no sabes qué más comer.',
-  'Ya te dio el cólico más de una vez.',
-  'El dolor se te va a la espalda.',
-  'Te sientes inflamado debajo de la costilla.',
-  'Has terminado vomitando por el dolor.',
+const OPCIONES: OpcionMolestia[] = [
+  {
+    id: 'colico',
+    etiqueta: 'Me da cólico después de comer',
+    texto: 'Revisa tus estudios y te dice si el cólico viene de la vesícula y si se tiene que operar.',
+    mensaje: `${MENSAJE} Me da cólico después de comer.`,
+  },
+  {
+    id: 'piedras',
+    etiqueta: 'Ya me dijeron que tengo piedras',
+    texto: (
+      <>
+        Lleva tu ultrasonido. Sales sabiendo si se opera, cómo sería por laparoscopía{' '}
+        <Confirmar>y cuánto cuesta todo.</Confirmar>
+      </>
+    ),
+    mensaje: `${MENSAJE} Ya me dijeron que tengo piedras en la vesícula.`,
+  },
+  {
+    id: 'espalda',
+    etiqueta: 'Me duele debajo de la costilla o en la espalda',
+    texto: <Confirmar>Ese dolor puede venir de la vesícula o de otra cosa: por eso se revisa con estudios antes de decidir.</Confirmar>,
+    mensaje: `${MENSAJE} Me duele debajo de la costilla y en la espalda.`,
+  },
+  {
+    id: 'comer',
+    etiqueta: 'Ya no sé qué comer',
+    texto: (
+      <>
+        <Confirmar>La dieta calma, pero no quita las piedras.</Confirmar> En tu valoración ves si operarte te deja volver a comer
+        tranquilo.
+      </>
+    ),
+    mensaje: `${MENSAJE} Ya no sé qué comer por miedo al cólico.`,
+  },
 ];
 
 const FALLAS = [
@@ -179,7 +209,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
 export default function CirugiaDeVesiculaPage() {
   return (
     <>
-      <Cabecera telefono={TEL} mensaje={MENSAJE} />
+      <Cabecera />
 
       <main className="overflow-x-clip text-[17px] leading-[1.7] md:text-[18px]">
         {/* ============ PRIMERA PANTALLA ============ */}
@@ -260,7 +290,7 @@ export default function CirugiaDeVesiculaPage() {
               </p>
             </Aparecer>
             <Aparecer retraso={120}>
-              <Autoevaluacion sintomas={SINTOMAS} telefono={TEL} mensaje={MENSAJE} textoBoton="Agendar mi valoración" source="vesicula_autoevaluacion" />
+              <QueTePasa opciones={OPCIONES} telefono={TEL} mensajeGeneral={MENSAJE} source="vesicula_que_te_pasa" />
             </Aparecer>
           </div>
         </section>
@@ -582,6 +612,9 @@ export default function CirugiaDeVesiculaPage() {
           </Aparecer>
         </section>
       </main>
+
+      {/* ============ BOTÓN FLOTANTE (escritorio; se esconde si hay otro a la vista) ============ */}
+      <FloatingWhatsAppButton phone={TEL} message={MENSAJE} label="¿Dudas? Escríbele al Dr. Parra" source="vesicula_flotante" soloEscritorio />
 
       {/* ============ BARRA FIJA EN CELULAR ============ */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[var(--linea)] bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">

@@ -2,7 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { SITE_CONFIG } from '../../../../content/config';
-import { Aparecer, Autoevaluacion, BotonWA, Cabecera, Comparador } from '../../../../components/servicios/interactivos';
+import { Aparecer, BotonWA, Cabecera, Comparador, QueTePasa, type OpcionMolestia } from '../../../../components/servicios/interactivos';
+import { FloatingWhatsAppButton } from '../../../../components/common/FloatingWhatsAppButton';
 
 /*
  * Página de servicio: consulta de aparato digestivo + reflujo y hernia hiatal.
@@ -111,12 +112,31 @@ const ANCHO = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8';
 
 /* ---------- contenido ---------- */
 
-const SINTOMAS = [
-  'Me arde el pecho o la boca del estómago.',
-  'Tomo pastilla para el reflujo o la gastritis y ya no me hace.',
-  'Me lleno con poca comida o siento pesadez.',
-  'Después de comer me duele el pecho o la espalda.',
-  'Despierto con ardor, tos o como ahogándome.',
+const OPCIONES: OpcionMolestia[] = [
+  {
+    id: 'reflujo',
+    etiqueta: 'Reflujo o ardor que no se quita',
+    texto: <Confirmar>Si la pastilla ya no te hace, hay que revisar si hay una hernia hiatal detrás.</Confirmar>,
+    mensaje: `${MENSAJE} Tengo reflujo o ardor que no se quita.`,
+  },
+  {
+    id: 'dolor',
+    etiqueta: 'Dolor en la boca del estómago',
+    texto: <Confirmar>Puede venir del estómago o de la vesícula: por eso se revisa con estudios antes de decidir.</Confirmar>,
+    mensaje: `${MENSAJE} Me duele la boca del estómago.`,
+  },
+  {
+    id: 'pesadez',
+    etiqueta: 'Pesadez o me lleno con poca comida',
+    texto: 'Te escucha, revisa tus estudios y te dice qué lo causa y qué hacer.',
+    mensaje: `${MENSAJE} Siento pesadez y me lleno con poca comida.`,
+  },
+  {
+    id: 'hiatal',
+    etiqueta: 'Ya me dijeron que tengo hernia hiatal',
+    texto: <Confirmar>Te dice si se controla con tratamiento o si conviene la cirugía antirreflujo.</Confirmar>,
+    mensaje: `${MENSAJE} Ya me dijeron que tengo hernia hiatal.`,
+  },
 ];
 
 const FALLAS = [
@@ -199,7 +219,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
 export default function EspecialistaAparatoDigestivoPage() {
   return (
     <>
-      <Cabecera telefono={TEL} mensaje={MENSAJE} />
+      <Cabecera />
 
       <main className="overflow-x-clip text-[17px] leading-[1.7] md:text-[18px]">
         {/* ============ PRIMERA PANTALLA ============ */}
@@ -280,14 +300,7 @@ export default function EspecialistaAparatoDigestivoPage() {
               </p>
             </Aparecer>
             <Aparecer retraso={120}>
-              <Autoevaluacion
-                sintomas={SINTOMAS}
-                telefono={TEL}
-                mensaje={MENSAJE}
-                textoBoton="Agendar mi consulta"
-                source="digestivo_autoevaluacion"
-                detalle="En una consulta sales sabiendo qué causa tu malestar y qué hacer."
-              />
+              <QueTePasa opciones={OPCIONES} telefono={TEL} mensajeGeneral={MENSAJE} source="digestivo_que_te_pasa" />
             </Aparecer>
           </div>
         </section>
@@ -642,6 +655,9 @@ export default function EspecialistaAparatoDigestivoPage() {
           </Aparecer>
         </section>
       </main>
+
+      {/* ============ BOTÓN FLOTANTE (escritorio; se esconde si hay otro a la vista) ============ */}
+      <FloatingWhatsAppButton phone={TEL} message={MENSAJE} label="¿Dudas? Escríbele al Dr. Parra" source="digestivo_flotante" soloEscritorio />
 
       {/* ============ BARRA FIJA EN CELULAR ============ */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[var(--linea)] bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
