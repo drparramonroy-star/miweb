@@ -103,19 +103,26 @@ export function Autoevaluacion({
   mensaje,
   textoBoton,
   source,
+  detalle = 'En una valoración sales sabiendo si tu vesícula se tiene que operar.',
 }: {
   sintomas: string[];
   telefono: string;
   mensaje: string;
   textoBoton: string;
   source: string;
+  /** Segundo renglón del resultado: cambia por tema. */
+  detalle?: string;
 }) {
   const [marcados, setMarcados] = useState<boolean[]>(sintomas.map(() => false));
   const total = marcados.filter(Boolean).length;
+  // El evento sale después de actualizar el estado (nunca dentro del setState).
+  const tocado = useRef(false);
+  useEffect(() => {
+    if (tocado.current) pushEvent('autoevaluacion', { tema: source, marcados: total });
+  }, [total, source]);
   const alternar = (i: number) => {
-    const nuevo = marcados.map((m, j) => (j === i ? !m : m));
-    setMarcados(nuevo);
-    pushEvent('autoevaluacion', { tema: source, marcados: nuevo.filter(Boolean).length });
+    setMarcados((prev) => prev.map((m, j) => (j === i ? !m : m)));
+    tocado.current = true;
   };
   return (
     <div className="rounded-2xl border border-[var(--linea)] bg-white p-5 shadow-[0_20px_60px_-30px_rgba(14,36,51,0.35)] md:p-8">
@@ -161,7 +168,7 @@ export function Autoevaluacion({
                 ? `Marcaste ${total}. No tienes que seguir viviendo así.`
                 : 'Con una que te pase seguido, ya vale la pena saber qué tienes.'}
             </p>
-            <p className="mt-1 text-slate-200">En una valoración sales sabiendo si tu vesícula se tiene que operar.</p>
+            <p className="mt-1 text-slate-200">{detalle}</p>
             <BotonWA telefono={telefono} mensaje={mensaje} texto={textoBoton} source={source} variante="claro" className="mt-4 w-full" />
           </div>
         </div>
