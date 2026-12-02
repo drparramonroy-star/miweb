@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { SITE_CONFIG } from '../../../../content/config';
 import { Aparecer, BotonWA, Cabecera, Comparador, TarjetasMolestia, type OpcionMolestia } from '../../../../components/servicios/interactivos';
 import { FloatingWhatsAppButton } from '../../../../components/common/FloatingWhatsAppButton';
+import { Enfasis, MomentosDolor, Pensamiento } from '../../../../components/servicios/dolor';
 
 /*
  * Página de servicio: cirugía de hernia (inguinal, umbilical, abdominal).
@@ -280,28 +281,41 @@ export default function CirugiaDeHerniaPage() {
 
         {/* ============ PROBLEMA + TARJETAS POR MOLESTIA ============ */}
         <section className={SECCION}>
-          <div className={`${ANCHO} grid gap-6 md:grid-cols-2 md:items-start md:gap-14`}>
-            <Aparecer>
+          <div className={`${ANCHO} grid gap-8 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-14 md:gap-y-10`}>
+            <Aparecer className="md:col-start-1 md:row-start-1">
               <Ceja>Lo que te pasa</Ceja>
               <H2>¿La bolita ya te está frenando?</H2>
             </Aparecer>
-            <Aparecer retraso={100}>
-              <ul className="space-y-4 text-[19px] md:mt-3 font-semibold leading-snug text-[var(--tinta)] md:text-[21px]">
-                {[
-                  'Te da un tirón cuando te estiras o te agachas.',
-                  'Levantas algo pesado y sientes la punzada en la ingle o en el ombligo.',
-                  'La acomodas con la mano, se mete… y al rato vuelve a salir.',
-                ].map((t) => (
-                  <li key={t} className="border-l-4 border-[var(--acento)] pl-4">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-7 text-[var(--suave)]">
-                Y en el trabajo, cada vez que tienes que cargar, piensas lo mismo:{' '}
-                <strong className="text-[var(--tinta)]">¿y si se me sale más?</strong>
-              </p>
-            </Aparecer>
+            <MomentosDolor
+              className="md:col-start-2 md:row-span-2 md:row-start-1"
+              momentos={[
+                  {
+                    etiqueta: 'Al agacharte',
+                    texto: (
+                      <>
+                        <Enfasis>Te da un tirón</Enfasis> cuando te estiras o te agachas.
+                      </>
+                    ),
+                  },
+                  {
+                    etiqueta: 'Al cargar',
+                    texto: (
+                      <>
+                        Levantas algo pesado y <Enfasis>sientes la punzada</Enfasis> en la ingle o en el ombligo.
+                      </>
+                    ),
+                  },
+                  {
+                    etiqueta: 'Todos los días',
+                    texto: (
+                      <>
+                        La acomodas con la mano, se mete… y al rato <Enfasis>vuelve a salir.</Enfasis>
+                      </>
+                    ),
+                  },
+                ]}
+            />
+            <Pensamiento className="md:col-start-1 md:row-start-2 md:self-start" antes="Y en el trabajo, cada vez que tienes que cargar, piensas lo mismo:" frase="¿Y si se me sale más?" />
           </div>
           <div className={`${ANCHO} mt-12 md:mt-14`}>
             <Aparecer>

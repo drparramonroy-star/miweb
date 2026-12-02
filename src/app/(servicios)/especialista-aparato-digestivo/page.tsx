@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { SITE_CONFIG } from '../../../../content/config';
 import { Aparecer, BotonWA, Cabecera, Comparador, TarjetasMolestia, type OpcionMolestia } from '../../../../components/servicios/interactivos';
 import { FloatingWhatsAppButton } from '../../../../components/common/FloatingWhatsAppButton';
+import { Enfasis, MomentosDolor, Pensamiento } from '../../../../components/servicios/dolor';
 
 /*
  * Página de servicio: consulta de aparato digestivo + reflujo y hernia hiatal.
@@ -280,27 +281,41 @@ export default function EspecialistaAparatoDigestivoPage() {
 
         {/* ============ PROBLEMA + TARJETAS POR MOLESTIA ============ */}
         <section className={SECCION}>
-          <div className={`${ANCHO} grid gap-6 md:grid-cols-2 md:items-start md:gap-14`}>
-            <Aparecer>
+          <div className={`${ANCHO} grid gap-8 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-14 md:gap-y-10`}>
+            <Aparecer className="md:col-start-1 md:row-start-1">
               <Ceja>Lo que te pasa</Ceja>
               <H2>¿Ya probaste de todo y sigues igual?</H2>
             </Aparecer>
-            <Aparecer retraso={100}>
-              <ul className="space-y-4 text-[19px] md:mt-3 font-semibold leading-snug text-[var(--tinta)] md:text-[21px]">
-                {[
-                  'Te dijeron que es gastritis, tomas el tratamiento y no ves resultados.',
-                  'La pastilla te hacía efecto… y ya no.',
-                  'Cambiaste tu dieta y sigues con pesadez, náuseas o te llenas con poca comida.',
-                ].map((t) => (
-                  <li key={t} className="border-l-4 border-[var(--acento)] pl-4">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-7 text-[var(--suave)]">
-                Y te queda la duda que nadie te contesta: <strong className="text-[var(--tinta)]">¿tendré otra cosa?</strong>
-              </p>
-            </Aparecer>
+            <MomentosDolor
+              className="md:col-start-2 md:row-span-2 md:row-start-1"
+              momentos={[
+                  {
+                    etiqueta: 'El diagnóstico',
+                    texto: (
+                      <>
+                        Te dijeron que es gastritis, tomas el tratamiento y <Enfasis>no ves resultados.</Enfasis>
+                      </>
+                    ),
+                  },
+                  {
+                    etiqueta: 'La pastilla',
+                    texto: (
+                      <>
+                        La pastilla te hacía efecto… <Enfasis>y ya no.</Enfasis>
+                      </>
+                    ),
+                  },
+                  {
+                    etiqueta: 'La dieta',
+                    texto: (
+                      <>
+                        Cambiaste tu dieta y <Enfasis>sigues con pesadez,</Enfasis> náuseas o te llenas con poca comida.
+                      </>
+                    ),
+                  },
+                ]}
+            />
+            <Pensamiento className="md:col-start-1 md:row-start-2 md:self-start" antes="Y te queda la duda que nadie te contesta:" frase="¿Tendré otra cosa?" />
           </div>
           <div className={`${ANCHO} mt-12 md:mt-14`}>
             <Aparecer>
