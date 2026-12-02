@@ -54,6 +54,7 @@ export function BotonWA({
   source,
   variante = 'solido',
   sinFlecha = false,
+  tamano = 'normal',
   className = '',
 }: {
   telefono: string;
@@ -62,8 +63,13 @@ export function BotonWA({
   source: string;
   variante?: 'solido' | 'claro';
   sinFlecha?: boolean;
+  tamano?: 'normal' | 'chico';
   className?: string;
 }) {
+  const medida =
+    tamano === 'chico'
+      ? 'min-h-[48px] gap-2 rounded-xl px-4 py-2.5 text-[15px]'
+      : 'min-h-[56px] gap-3 rounded-2xl px-5 py-3 text-[16px] sm:px-6 sm:text-[17px]';
   const url = `https://wa.me/${telefono.replace(/\D/g, '')}?text=${encodeURIComponent(mensaje)}`;
   const estilos =
     variante === 'solido'
@@ -75,9 +81,9 @@ export function BotonWA({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(source)}
-      className={`group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-2xl px-5 py-3 text-center text-[16px] font-bold leading-tight sm:px-6 sm:text-[17px] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acento)] ${estilos} ${className}`}
+      className={`group inline-flex items-center justify-center text-center font-bold leading-tight ${medida} transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acento)] ${estilos} ${className}`}
     >
-      <IconoWhatsApp className="h-6 w-6 flex-none" />
+      <IconoWhatsApp className={`${tamano === 'chico' ? 'h-5 w-5' : 'h-6 w-6'} flex-none`} />
       <span>{texto}</span>
       {!sinFlecha && (
         <span aria-hidden="true" className="hidden transition-transform duration-200 group-hover:translate-x-1 sm:inline">
@@ -96,118 +102,55 @@ export function IconoWhatsApp({ className = '' }: { className?: string }) {
   );
 }
 
-/* ---------- «¿Qué es lo que más te molesta?»: eliges una y ves el mensaje que le vas a mandar ---------- */
+/* ---------- Tarjetas por molestia: cada una con su botón directo a WhatsApp (un solo clic) ---------- */
 export type OpcionMolestia = {
   id: string;
-  /** Lo que se lee en el botón, en primera persona. */
+  /** Título de la tarjeta, en primera persona. */
   etiqueta: string;
-  /** Lo que revisa el Dr. Parra en ese caso (2 renglones). */
+  /** Qué revisa el Dr. Parra en ese caso (1-2 renglones). */
   texto: React.ReactNode;
-  /** Mensaje completo de WhatsApp: el del tema + lo que eligió. */
+  /** Mensaje completo de WhatsApp: el del tema + esa molestia. */
   mensaje: string;
 };
 
-export function QueTePasa({
+export function TarjetasMolestia({
   opciones,
   telefono,
-  mensajeGeneral,
   source,
-  textoBoton = 'Enviar por WhatsApp',
+  textoBoton = 'Consultar sobre esto',
+  className = '',
 }: {
   opciones: OpcionMolestia[];
   telefono: string;
-  mensajeGeneral: string;
   source: string;
   textoBoton?: string;
+  className?: string;
 }) {
-  const [elegida, setElegida] = useState<string | null>(null);
-  const resultado = useRef<HTMLDivElement>(null);
-  const opcion = opciones.find((o) => o.id === elegida) ?? null;
-
-  const elegir = (id: string) => {
-    setElegida(id);
-    pushEvent('que_te_pasa', { tema: source, opcion: id });
-  };
-
-  // En celular el resultado queda abajo de las opciones: lo acercamos sin brincos.
-  useEffect(() => {
-    if (!elegida || !resultado.current) return;
-    const r = resultado.current.getBoundingClientRect();
-    if (r.bottom > window.innerHeight) resultado.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, [elegida]);
-
   return (
-    <div className="rounded-2xl border border-[var(--linea)] bg-white p-5 shadow-[0_20px_60px_-30px_rgba(14,36,51,0.35)] md:p-7">
-      <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[var(--acento)]">Cuéntanos qué te pasa</p>
-      <p className="mt-2 text-[21px] font-extrabold leading-snug text-[var(--tinta)]">¿Qué es lo que más te molesta?</p>
-
-      <div role="radiogroup" aria-label="¿Qué es lo que más te molesta?" className="mt-5 grid gap-2.5 sm:grid-cols-2">
-        {opciones.map((o) => {
-          const activa = o.id === elegida;
-          return (
-            <button
-              key={o.id}
-              type="button"
-              role="radio"
-              aria-checked={activa}
-              onClick={() => elegir(o.id)}
-              className={`group flex min-h-[64px] items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left text-[15.5px] font-semibold leading-snug transition-all duration-200 ${
-                activa
-                  ? 'border-[var(--acento)] bg-[var(--acento)] text-white shadow-[0_10px_24px_-12px_rgba(11,124,142,0.8)]'
-                  : 'border-[var(--linea)] bg-[var(--hueso)] text-[var(--tinta)] hover:-translate-y-0.5 hover:border-[var(--acento)]/60 hover:bg-white'
-              }`}
-            >
-              {o.etiqueta}
-              <span
-                aria-hidden="true"
-                className={`flex h-6 w-6 flex-none items-center justify-center rounded-full text-sm transition-all ${
-                  activa ? 'bg-white text-[var(--acento)]' : 'bg-white text-[var(--suave)] group-hover:text-[var(--acento)]'
-                }`}
-              >
-                {activa ? '✓' : '→'}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div ref={resultado} aria-live="polite" className="scroll-mb-24">
-        {opcion ? (
-          <div key={opcion.id} className="mt-5 animate-[entrar_.4s_ease-out_both] rounded-2xl bg-[var(--tinta)] p-5 text-white md:p-6">
-            <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#7FD3E0]">Lo que revisa el Dr. Parra</p>
-            <p className="mt-2 text-[16px] leading-snug text-slate-100">{opcion.texto}</p>
-
-            <p className="mt-5 text-[13px] font-bold text-slate-300">Tu mensaje, ya escrito:</p>
-            <div className="mt-2 rounded-2xl rounded-tr-sm bg-[#DCF8C6] px-4 py-3 text-[15px] leading-snug text-[#1F2C34] shadow-sm">
-              {opcion.mensaje}
+    <ul className={`grid gap-4 sm:grid-cols-2 xl:grid-cols-4 ${className}`}>
+      {opciones.map((o, i) => (
+        <li key={o.id}>
+          <Aparecer
+            retraso={i * 70}
+            className="group flex h-full flex-col rounded-2xl border border-[var(--linea)] bg-white p-5 shadow-[0_20px_50px_-35px_rgba(14,36,51,0.45)] transition-[border-color,box-shadow] duration-200 hover:border-[var(--acento)]/60 hover:shadow-[0_24px_50px_-28px_rgba(11,124,142,0.45)]"
+          >
+            <p className="text-[18px] font-extrabold leading-snug text-[var(--tinta)]">{o.etiqueta}</p>
+            <p className="mt-2 text-[15.5px] leading-snug text-[var(--suave)]">{o.texto}</p>
+            <div className="mt-auto pt-5">
+              <BotonWA
+                telefono={telefono}
+                mensaje={o.mensaje}
+                texto={textoBoton}
+                source={`${source}_${o.id}`}
+                tamano="chico"
+                sinFlecha
+                className="w-full"
+              />
             </div>
-
-            <BotonWA
-              telefono={telefono}
-              mensaje={opcion.mensaje}
-              texto={textoBoton}
-              source={`${source}_${opcion.id}`}
-              variante="claro"
-              sinFlecha
-              className="mt-4 w-full"
-            />
-          </div>
-        ) : (
-          <p className="mt-5 text-[15px] leading-snug text-[var(--suave)]">
-            Elige una y te decimos qué revisa el Dr. Parra en tu caso.{' '}
-            <a
-              href={`https://wa.me/${telefono.replace(/\D/g, '')}?text=${encodeURIComponent(mensajeGeneral)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick(`${source}_directo`)}
-              className="whitespace-nowrap font-bold text-[var(--acento)] underline underline-offset-4"
-            >
-              O escríbele directo →
-            </a>
-          </p>
-        )}
-      </div>
-    </div>
+          </Aparecer>
+        </li>
+      ))}
+    </ul>
   );
 }
 

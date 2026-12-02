@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { SITE_CONFIG } from '../../../../content/config';
-import { Aparecer, BotonWA, Cabecera, Comparador, QueTePasa, type OpcionMolestia } from '../../../../components/servicios/interactivos';
+import { Aparecer, BotonWA, Cabecera, Comparador, TarjetasMolestia, type OpcionMolestia } from '../../../../components/servicios/interactivos';
 import { FloatingWhatsAppButton } from '../../../../components/common/FloatingWhatsAppButton';
 
 /*
@@ -268,13 +268,15 @@ export default function CirugiaDeVesiculaPage() {
           </ul>
         </section>
 
-        {/* ============ PROBLEMA + AUTOEVALUACIÓN ============ */}
+        {/* ============ PROBLEMA + TARJETAS POR MOLESTIA ============ */}
         <section className={SECCION}>
-          <div className={`${ANCHO} grid gap-10 md:grid-cols-2 md:items-start md:gap-14`}>
+          <div className={`${ANCHO} grid gap-6 md:grid-cols-2 md:items-start md:gap-14`}>
             <Aparecer>
               <Ceja>Lo que te pasa</Ceja>
               <H2>¿Ya no sabes qué comer?</H2>
-              <ul className="mt-7 space-y-4 text-[19px] font-semibold leading-snug text-[var(--tinta)] md:text-[21px]">
+            </Aparecer>
+            <Aparecer retraso={100}>
+              <ul className="space-y-4 text-[19px] md:mt-3 font-semibold leading-snug text-[var(--tinta)] md:text-[21px]">
                 {[
                   'Comes verduras con pollo y aun así no sabes qué más comer.',
                   'Ya te dio el cólico dos veces y no sabes cuándo viene el siguiente.',
@@ -289,9 +291,12 @@ export default function CirugiaDeVesiculaPage() {
                 Y cada vez que alguien te invita a comer, piensas lo mismo: <strong className="text-[var(--tinta)]">¿y si me pega aquí?</strong>
               </p>
             </Aparecer>
-            <Aparecer retraso={120}>
-              <QueTePasa opciones={OPCIONES} telefono={TEL} mensajeGeneral={MENSAJE} source="vesicula_que_te_pasa" />
+          </div>
+          <div className={`${ANCHO} mt-12 md:mt-14`}>
+            <Aparecer>
+              <p className="text-[20px] font-extrabold leading-snug text-[var(--tinta)] md:text-[22px]">¿Cuál es tu caso? Escríbele directo sobre eso.</p>
             </Aparecer>
+            <TarjetasMolestia opciones={OPCIONES} telefono={TEL} source="vesicula_tarjeta" className="mt-6" />
           </div>
         </section>
 
