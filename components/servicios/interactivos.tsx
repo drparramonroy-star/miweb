@@ -15,10 +15,12 @@ export function Aparecer({ children, className = '', retraso = 0 }: { children: 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Lo que ya está en pantalla (o arriba) se muestra de inmediato: nunca se queda en blanco.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || el.getBoundingClientRect().top < window.innerHeight) {
       setVisible(true);
       return;
     }
+    // Se dispara un poco ANTES de entrar en pantalla, para que al llegar ya esté visible.
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -26,7 +28,7 @@ export function Aparecer({ children, className = '', retraso = 0 }: { children: 
           io.disconnect();
         }
       },
-      { rootMargin: '0px 0px -10% 0px' },
+      { rootMargin: '0px 0px 15% 0px' },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -35,8 +37,8 @@ export function Aparecer({ children, className = '', retraso = 0 }: { children: 
     <div
       ref={ref}
       style={{ transitionDelay: `${retraso}ms` }}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+      className={`transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
       } ${className}`}
     >
       {children}
@@ -51,6 +53,7 @@ export function BotonWA({
   texto,
   source,
   variante = 'solido',
+  sinFlecha = false,
   className = '',
 }: {
   telefono: string;
@@ -58,6 +61,7 @@ export function BotonWA({
   texto: string;
   source: string;
   variante?: 'solido' | 'claro';
+  sinFlecha?: boolean;
   className?: string;
 }) {
   const url = `https://wa.me/${telefono.replace(/\D/g, '')}?text=${encodeURIComponent(mensaje)}`;
@@ -71,13 +75,15 @@ export function BotonWA({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(source)}
-      className={`group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-2xl px-6 py-3 text-[17px] font-bold transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acento)] ${estilos} ${className}`}
+      className={`group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-2xl px-5 py-3 text-center text-[16px] font-bold leading-tight sm:px-6 sm:text-[17px] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acento)] ${estilos} ${className}`}
     >
       <IconoWhatsApp className="h-6 w-6 flex-none" />
       <span>{texto}</span>
-      <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
-        →
-      </span>
+      {!sinFlecha && (
+        <span aria-hidden="true" className="hidden transition-transform duration-200 group-hover:translate-x-1 sm:inline">
+          →
+        </span>
+      )}
     </a>
   );
 }
@@ -113,7 +119,7 @@ export function Autoevaluacion({
   };
   return (
     <div className="rounded-2xl border border-[var(--linea)] bg-white p-5 shadow-[0_20px_60px_-30px_rgba(14,36,51,0.35)] md:p-8">
-      <p className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--acento)]">Toca lo que te pasa</p>
+      <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[var(--acento)]">Toca lo que te pasa</p>
       <ul className="mt-5 grid gap-3">
         {sintomas.map((s, i) => (
           <li key={s}>
@@ -121,7 +127,7 @@ export function Autoevaluacion({
               type="button"
               onClick={() => alternar(i)}
               aria-pressed={marcados[i]}
-              className={`flex w-full items-start gap-4 rounded-2xl border-2 px-4 py-4 text-left text-[17px] transition-all duration-200 ${
+              className={`flex w-full items-start gap-3.5 rounded-xl border-2 px-4 py-3.5 text-left text-[16px] leading-snug transition-all duration-200 ${
                 marcados[i]
                   ? 'border-[var(--acento)] bg-[var(--acento-suave)] text-[var(--tinta)]'
                   : 'border-[var(--linea)] bg-white text-[var(--texto)] hover:border-[var(--acento)]/50'
@@ -156,7 +162,7 @@ export function Autoevaluacion({
                 : 'Con una que te pase seguido, ya vale la pena saber qué tienes.'}
             </p>
             <p className="mt-1 text-slate-200">En una valoración sales sabiendo si tu vesícula se tiene que operar.</p>
-            <BotonWA telefono={telefono} mensaje={mensaje} texto={textoBoton} source={source} variante="claro" className="mt-4 w-full sm:w-auto" />
+            <BotonWA telefono={telefono} mensaje={mensaje} texto={textoBoton} source={source} variante="claro" className="mt-4 w-full" />
           </div>
         </div>
       </div>
@@ -180,7 +186,7 @@ export function Comparador({
   const items = lado === 'antes' ? antes : despues;
   return (
     <div>
-      <div role="tablist" className="inline-flex rounded-2xl bg-[var(--hueso)] p-1.5">
+      <div role="tablist" className="grid w-full grid-cols-2 rounded-2xl bg-[var(--hueso)] p-1.5 sm:inline-grid sm:w-auto">
         {(['antes', 'despues'] as const).map((k) => (
           <button
             key={k}
@@ -190,7 +196,7 @@ export function Comparador({
               setLado(k);
               pushEvent('comparador', { lado: k });
             }}
-            className={`rounded-xl px-4 py-2.5 text-[15px] font-bold transition-all duration-200 md:px-6 md:text-base ${
+            className={`rounded-xl px-3 py-2.5 text-[14px] font-bold leading-tight transition-all duration-200 md:px-6 md:text-base ${
               lado === k ? 'bg-white text-[var(--tinta)] shadow-sm' : 'text-[var(--suave)] hover:text-[var(--tinta)]'
             }`}
           >
@@ -218,7 +224,7 @@ export function Comparador({
               </span>
               {it.t}
             </p>
-            <p className={`mt-2 ${lado === 'antes' ? 'text-[var(--suave)]' : 'text-slate-200'}`}>{it.d}</p>
+            <p className={`mt-2 text-[16px] leading-snug ${lado === 'antes' ? 'text-[var(--suave)]' : 'text-slate-200'}`}>{it.d}</p>
           </li>
         ))}
       </ul>
@@ -246,7 +252,7 @@ export function Cabecera({ telefono, mensaje }: { telefono: string; mensaje: str
         <a href="/" className="flex items-center gap-3">
           <img src="/images/logo-bahia.png" alt="Bahía Surgery" width={44} height={44} className="h-10 w-10 rounded-full md:h-11 md:w-11" />
           <span className="leading-tight">
-            <span className="block font-[family-name:var(--font-titulo)] text-[15px] font-bold text-[var(--tinta)]">Dr. Jorge Parra</span>
+            <span className="block text-[15px] font-extrabold text-[var(--tinta)]">Dr. Jorge Parra</span>
             <span className="block text-xs text-[var(--suave)]">Cirujano general · Tepic y Vallarta</span>
           </span>
         </a>

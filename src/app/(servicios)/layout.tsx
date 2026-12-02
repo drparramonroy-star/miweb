@@ -5,12 +5,11 @@ import { getMedicalBusinessSchema } from '../../../lib/seo/jsonld';
 /*
  * Molde de las páginas de servicio (vesícula, hernia, aparato digestivo).
  * Sin el menú del sitio: quien llega de un anuncio no se distrae.
- * Tipografías: Bricolage Grotesque (títulos) y Figtree (texto).
+ * Tipografía: Manrope (una sola familia para títulos y texto).
  * BOCETO: se cargan de Google Fonts porque next/font/google truena con Turbopack en
  * Next 16.1.6. PENDIENTE antes de publicar: alojarlas en el sitio (next/font/local, woff2).
  */
-const FUENTES =
-  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap';
+const FUENTES = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap';
 
 export default function ServiciosLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -26,8 +25,8 @@ export default function ServiciosLayout({ children }: { children: React.ReactNod
           '--acento': '#0B7C8E',
           '--acento-fuerte': '#086675',
           '--acento-suave': '#E3F3F5',
-          '--font-titulo': "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif",
-          '--font-cuerpo': "'Figtree', ui-sans-serif, system-ui, sans-serif",
+          '--font-titulo': "'Manrope', ui-sans-serif, system-ui, sans-serif",
+          '--font-cuerpo': "'Manrope', ui-sans-serif, system-ui, sans-serif",
         } as React.CSSProperties
       }
     >

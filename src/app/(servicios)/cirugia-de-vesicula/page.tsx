@@ -2,14 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { SITE_CONFIG } from '../../../../content/config';
-import {
-  Aparecer,
-  Autoevaluacion,
-  BotonWA,
-  Cabecera,
-  Comparador,
-  IconoWhatsApp,
-} from '../../../../components/servicios/interactivos';
+import { Aparecer, Autoevaluacion, BotonWA, Cabecera, Comparador } from '../../../../components/servicios/interactivos';
 
 /*
  * Página de servicio: cirugía de vesícula.
@@ -50,7 +43,7 @@ export const metadata: Metadata = {
 function Confirmar({ children }: { children: React.ReactNode }) {
   if (!MOSTRAR_PENDIENTES) return <>{children}</>;
   return (
-    <span className="rounded bg-amber-100 px-0.5 text-slate-900 underline decoration-amber-500 decoration-dotted underline-offset-4">
+    <span className="rounded bg-amber-100 px-0.5 text-slate-900 underline decoration-amber-500 decoration-dotted underline-offset-4 [box-decoration-break:clone]">
       {children}
       <sup className="ml-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">confirmar</sup>
     </span>
@@ -59,7 +52,7 @@ function Confirmar({ children }: { children: React.ReactNode }) {
 
 function Estrellas({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex gap-0.5 text-amber-400 ${className}`} aria-label="5 de 5 estrellas">
+    <span className={`inline-flex gap-0.5 align-[-0.12em] text-amber-400 ${className}`} aria-label="5 de 5 estrellas">
       {[0, 1, 2, 3, 4].map((i) => (
         <svg key={i} viewBox="0 0 20 20" className="h-[1em] w-[1em]" fill="currentColor" aria-hidden="true">
           <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" />
@@ -69,18 +62,29 @@ function Estrellas({ className = '' }: { className?: string }) {
   );
 }
 
+function Check({ claro = false }: { claro?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full ${claro ? 'bg-white/15 text-[#7FD3E0]' : 'bg-[var(--acento-suave)] text-[var(--acento)]'}`}
+    >
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3.5">
+        <path d="M5 12l5 5L19 7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
 function Ceja({ children, claro = false }: { children: React.ReactNode; claro?: boolean }) {
   return (
-    <p className={`text-sm font-bold uppercase tracking-[0.14em] ${claro ? 'text-[#7FD3E0]' : 'text-[var(--acento)]'}`}>
-      {children}
-    </p>
+    <p className={`text-[13px] font-extrabold uppercase tracking-[0.16em] ${claro ? 'text-[#7FD3E0]' : 'text-[var(--acento)]'}`}>{children}</p>
   );
 }
 
 function H2({ children, claro = false, className = '' }: { children: React.ReactNode; claro?: boolean; className?: string }) {
   return (
     <h2
-      className={`mt-3 text-balance font-[family-name:var(--font-titulo)] text-[2rem] font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl ${
+      className={`mt-3 text-balance text-[1.85rem] font-extrabold leading-[1.15] tracking-[-0.02em] md:text-[2.6rem] ${
         claro ? 'text-white' : 'text-[var(--tinta)]'
       } ${className}`}
     >
@@ -89,14 +93,20 @@ function H2({ children, claro = false, className = '' }: { children: React.React
   );
 }
 
+/** Prueba debajo de cada botón: dos renglones que nunca se parten raro. */
 function PruebaBajoBoton({ claro = false }: { claro?: boolean }) {
   return (
-    <p className={`mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] ${claro ? 'text-slate-300' : 'text-[var(--suave)]'}`}>
-      <Estrellas /> <strong className={claro ? 'text-white' : 'text-[var(--tinta)]'}>5.0</strong> · 47 reseñas en Tepic y 31 en
-      Puerto Vallarta · Cédula de especialidad 7013561
-    </p>
+    <div className={`mt-4 space-y-1 text-[15px] leading-snug ${claro ? 'text-slate-300' : 'text-[var(--suave)]'}`}>
+      <p className="whitespace-nowrap">
+        <Estrellas /> <strong className={claro ? 'text-white' : 'text-[var(--tinta)]'}>5.0</strong> con 78 reseñas en Google
+      </p>
+      <p>Cédula de especialidad en Cirugía General 7013561</p>
+    </div>
   );
 }
+
+const SECCION = 'py-16 md:py-24';
+const ANCHO = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8';
 
 /* ---------- contenido ---------- */
 
@@ -142,8 +152,8 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     q: '¿Se pueden quitar las piedras sin operación?',
     a: (
       <Confirmar>
-        La dieta y los remedios pueden calmar el dolor un tiempo, pero no quitan las piedras. En tu valoración el Dr. Parra revisa
-        tu caso y te dice qué te conviene.
+        La dieta y los remedios pueden calmar el dolor un tiempo, pero no quitan las piedras. En tu valoración el Dr. Parra revisa tu
+        caso y te dice qué te conviene.
       </Confirmar>
     ),
   },
@@ -171,32 +181,31 @@ export default function CirugiaDeVesiculaPage() {
     <>
       <Cabecera telefono={TEL} mensaje={MENSAJE} />
 
-      <main className="text-[17px] leading-[1.65] md:text-lg">
+      <main className="overflow-x-clip text-[17px] leading-[1.7] md:text-[18px]">
         {/* ============ PRIMERA PANTALLA ============ */}
-        <section className="relative overflow-hidden bg-[var(--hueso)] pb-14 pt-24 md:pb-24 md:pt-32">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(11,124,142,0.18),transparent_65%)]"
-          />
-          <div className="relative mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 md:grid-cols-[1.05fr_1fr] md:gap-x-14 lg:px-8">
+        <section className="relative bg-[var(--hueso)] pb-14 pt-24 md:pb-20 md:pt-32">
+          <div className={`${ANCHO} grid gap-8 md:grid-cols-[1.1fr_1fr] md:gap-x-12`}>
+            {/* texto */}
             <div className="md:col-start-1 md:row-start-1 md:self-end">
-              <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[var(--linea)] bg-white px-4 py-2 text-[14px] font-semibold text-[var(--tinta)]">
-                Cirujano general en Tepic y Puerto Vallarta
-                <span className="hidden text-slate-300 sm:inline" aria-hidden="true">|</span>
-                <Estrellas /> 5.0 con 78 reseñas en Google
+              <p className="text-[15px] leading-snug">
+                <span className="block whitespace-nowrap font-bold text-[var(--tinta)]">
+                  <Estrellas /> 5.0 con 78 reseñas en Google
+                </span>
+                <span className="mt-1 block text-[var(--suave)]">Cirujano general en Tepic y Puerto Vallarta</span>
               </p>
-              <h1 className="mt-6 text-balance font-[family-name:var(--font-titulo)] text-[2.35rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-[var(--tinta)] md:text-[3.6rem]">
+              <h1 className="mt-5 text-balance text-[2.15rem] font-extrabold leading-[1.1] tracking-[-0.025em] text-[var(--tinta)] md:text-[3.1rem]">
                 Piedras en la vesícula: <span className="text-[var(--acento)]">vuelve a comer sin miedo al cólico</span>, con cirugía por
                 laparoscopía
               </h1>
-              <p className="mt-5 max-w-xl text-lg text-[var(--suave)] md:text-xl">
-                Si ya te dijeron que tienes piedras, cada comida es una apuesta. Te contamos por qué cuidarte no basta y qué sí te devuelve
-                la tranquilidad.
+              <p className="mt-5 max-w-xl text-[18px] text-[var(--suave)] md:text-[20px]">
+                Si ya te dijeron que tienes piedras, cada comida es una apuesta. Te contamos por qué cuidarte no basta y qué sí te devuelve la
+                tranquilidad.
               </p>
             </div>
 
-            <div className="relative row-start-2 md:col-start-2 md:row-span-2 md:row-start-1">
-              <div className="overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(14,36,51,0.55)]">
+            {/* foto */}
+            <div className="relative row-start-2 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
+              <div className="overflow-hidden rounded-2xl shadow-[0_30px_70px_-35px_rgba(14,36,51,0.6)]">
                 <Image
                   src="/images/cirugia-laparoscopica.jpg"
                   alt="El Dr. Jorge Parra y su equipo operando por laparoscopía"
@@ -207,70 +216,68 @@ export default function CirugiaDeVesiculaPage() {
                   className="aspect-[4/3] h-auto w-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_20px_50px_-20px_rgba(14,36,51,0.5)] md:-left-8 md:bottom-8">
-                <span className="font-[family-name:var(--font-titulo)] text-3xl font-extrabold text-[var(--tinta)]">5.0</span>
-                <span className="text-sm leading-tight text-[var(--suave)]">
-                  <Estrellas className="text-base" />
-                  <br />
-                  78 reseñas en Google
-                </span>
-              </div>
+              <p className="absolute bottom-3 left-3 rounded-xl bg-white/95 px-3 py-2 text-[13px] font-semibold leading-tight text-[var(--tinta)] shadow-lg md:bottom-4 md:left-4">
+                Fellow en Cirugía Laparoscópica
+                <span className="block font-normal text-[var(--suave)]">Hospital Sant Pau, Barcelona</span>
+              </p>
             </div>
 
-            <div className="mt-4 md:col-start-1 md:row-start-2 md:mt-8 md:self-start">
+            {/* botón */}
+            <div className="md:col-start-1 md:row-start-2 md:self-start">
               <BotonWA telefono={TEL} mensaje={MENSAJE} texto={BOTON} source="vesicula_hero" className="w-full sm:w-auto" />
               <PruebaBajoBoton />
             </div>
           </div>
 
-          <div className="relative mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-8">
-            <ul className="grid gap-3 text-[15px] text-[var(--tinta)] sm:grid-cols-3">
-              {['Cirugía por laparoscopía, sin abrir', 'Fellow en cirugía laparoscópica en Barcelona', 'Consulta en Tepic y Puerto Vallarta'].map((t) => (
-                <li key={t} className="flex items-center gap-3 rounded-2xl bg-white/70 px-4 py-3 font-semibold">
-                  <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[var(--acento)] text-sm text-white" aria-hidden="true">
-                    ✓
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className={`${ANCHO} mt-10 grid gap-3 sm:grid-cols-3`}>
+            {['Cirugía por laparoscopía, sin abrir', 'El mismo cirujano te valora, opera y da seguimiento', 'Consulta en Tepic y Puerto Vallarta'].map((t) => (
+              <li key={t} className="flex items-start gap-3 rounded-2xl bg-white px-4 py-3.5 text-[15px] font-semibold leading-snug text-[var(--tinta)]">
+                <Check /> {t}
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ============ PROBLEMA + AUTOEVALUACIÓN ============ */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2 md:items-center lg:px-8">
+        <section className={SECCION}>
+          <div className={`${ANCHO} grid gap-10 md:grid-cols-2 md:items-start md:gap-14`}>
             <Aparecer>
-              <Ceja>Lo que nos cuentan</Ceja>
+              <Ceja>Lo que te pasa</Ceja>
               <H2>¿Ya no sabes qué comer?</H2>
-              <div className="mt-8 space-y-5 font-[family-name:var(--font-titulo)] text-2xl font-semibold leading-snug text-[var(--tinta)] md:text-[1.7rem]">
-                <p>“Comes verduras con pollo y aun así no sabes qué más comer.”</p>
-                <p className="md:pl-8">“Ya te dio el cólico dos veces y no sabes cuándo viene el siguiente.”</p>
-                <p className="md:pl-16">“El dolor se te va a la espalda y una noche terminas vomitando.”</p>
-              </div>
-              <p className="mt-8 text-[var(--suave)]">
+              <ul className="mt-7 space-y-4 text-[19px] font-semibold leading-snug text-[var(--tinta)] md:text-[21px]">
+                {[
+                  'Comes verduras con pollo y aun así no sabes qué más comer.',
+                  'Ya te dio el cólico dos veces y no sabes cuándo viene el siguiente.',
+                  'El dolor se te va a la espalda, te sientes inflamado debajo de la costilla y una noche terminas vomitando.',
+                ].map((t) => (
+                  <li key={t} className="border-l-4 border-[var(--acento)] pl-4">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-7 text-[var(--suave)]">
                 Y cada vez que alguien te invita a comer, piensas lo mismo: <strong className="text-[var(--tinta)]">¿y si me pega aquí?</strong>
               </p>
             </Aparecer>
             <Aparecer retraso={120}>
-              <Autoevaluacion sintomas={SINTOMAS} telefono={TEL} mensaje={MENSAJE} textoBoton={BOTON} source="vesicula_autoevaluacion" />
+              <Autoevaluacion sintomas={SINTOMAS} telefono={TEL} mensaje={MENSAJE} textoBoton="Agendar mi valoración" source="vesicula_autoevaluacion" />
             </Aparecer>
           </div>
         </section>
 
         {/* ============ LA SOLUCIÓN ============ */}
-        <section className="bg-[var(--tinta)] py-20 text-white md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1.2fr_1fr] md:items-end lg:px-8">
+        <section className={`bg-[var(--tinta)] text-white ${SECCION}`}>
+          <div className={`${ANCHO} grid gap-8 md:grid-cols-2 md:items-center md:gap-14`}>
             <Aparecer>
               <Ceja claro>La verdad sobre la dieta</Ceja>
               <H2 claro>La dieta te calma, pero no quita las piedras</H2>
             </Aparecer>
-            <Aparecer retraso={120} className="space-y-4 text-lg text-slate-200">
+            <Aparecer retraso={120} className="space-y-4 text-slate-200">
               <p>
                 Cuidarte ayuda a que duela menos. <Confirmar>Pero las piedras siguen ahí.</Confirmar>
               </p>
               <p>Por eso tantas personas viven años «a dieta» esperando el siguiente cólico.</p>
-              <p className="border-l-4 border-[#7FD3E0] pl-4 text-xl font-semibold text-white">
+              <p className="border-l-4 border-[#7FD3E0] pl-4 text-[19px] font-semibold leading-snug text-white">
                 <Confirmar>Cuando ya te dijeron que tienes piedras y te duelen, lo que las quita es la cirugía de vesícula.</Confirmar>
               </p>
             </Aparecer>
@@ -278,51 +285,53 @@ export default function CirugiaDeVesiculaPage() {
         </section>
 
         {/* ============ MECANISMO HÉROE ============ */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <section className={SECCION}>
+          <div className={ANCHO}>
             <Aparecer className="max-w-3xl">
               <Ceja>Por qué esta vez sí</Ceja>
               <H2>Un solo cirujano, de la consulta al alta</H2>
             </Aparecer>
 
-            <Aparecer retraso={80} className="mt-10">
-              <ol className="grid gap-4 md:grid-cols-3">
+            <Aparecer retraso={80} className="mt-8">
+              <ol className="flex flex-col gap-3 md:flex-row md:items-stretch md:gap-0">
                 {[
-                  ['Valoración', 'Te revisa él mismo y te dice si tu vesícula se tiene que operar.'],
-                  ['Cirugía por laparoscopía', 'Por heridas pequeñas, sin abrir.'],
-                  ['Seguimiento', 'Te ve el mismo cirujano que te operó.'],
+                  ['Valoración', 'Revisa tus estudios'],
+                  ['Cirugía', 'Por laparoscopía'],
+                  ['Seguimiento', 'Con el mismo cirujano'],
                 ].map(([t, d], i) => (
-                  <li key={t} className="relative overflow-hidden rounded-2xl bg-[var(--hueso)] p-6">
-                    <span
-                      aria-hidden="true"
-                      className="absolute -right-2 -top-6 font-[family-name:var(--font-titulo)] text-[7rem] font-extrabold leading-none text-[var(--acento)]/10"
-                    >
-                      {i + 1}
-                    </span>
-                    <p className="relative font-[family-name:var(--font-titulo)] text-xl font-bold text-[var(--tinta)]">{t}</p>
-                    <p className="relative mt-2 text-[var(--suave)]">{d}</p>
+                  <li key={t} className="flex flex-1 items-center gap-3 md:flex-col md:items-start md:gap-2">
+                    <div className="flex items-center gap-3 md:w-full">
+                      <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[var(--acento)] text-[15px] font-extrabold text-white">
+                        {i + 1}
+                      </span>
+                      {i < 2 && <span aria-hidden="true" className="hidden h-0.5 flex-1 bg-[var(--linea)] md:block" />}
+                    </div>
+                    <p className="leading-tight md:pr-6">
+                      <strong className="block text-[var(--tinta)]">{t}</strong>
+                      <span className="text-[15px] text-[var(--suave)]">{d}</span>
+                    </p>
                   </li>
                 ))}
               </ol>
             </Aparecer>
 
-            <Aparecer retraso={140} className="mt-14">
+            <Aparecer retraso={140} className="mt-12">
               <Comparador antes={FALLAS} despues={SOLUCION} etiquetaAntes="Lo que suele fallar" etiquetaDespues="Cómo lo resuelve el Dr. Parra" />
             </Aparecer>
           </div>
         </section>
 
         {/* ============ CREDENCIALES ============ */}
-        <section className="bg-[var(--hueso)] py-20 md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-[minmax(0,380px)_1fr] md:items-center lg:px-8">
-            <Aparecer className="relative mx-auto w-full max-w-[340px] md:max-w-none">
+        <section className={`bg-[var(--hueso)] ${SECCION}`}>
+          <div className={`${ANCHO} grid gap-10 md:grid-cols-[minmax(0,360px)_1fr] md:items-center md:gap-14`}>
+            <Aparecer className="mx-auto w-full max-w-[300px] md:max-w-none">
               <div className="overflow-hidden rounded-2xl bg-gradient-to-b from-white to-[var(--acento-suave)]">
                 <Image
                   src="/images/dr-jorge-parra.png"
                   alt="Dr. Jorge Arturo Parra Monroy, cirujano general"
                   width={900}
                   height={900}
-                  sizes="(min-width: 768px) 380px, 340px"
+                  sizes="(min-width: 768px) 360px, 300px"
                   className="h-auto w-full"
                 />
               </div>
@@ -330,32 +339,32 @@ export default function CirugiaDeVesiculaPage() {
             <Aparecer retraso={100}>
               <Ceja>Quién te va a operar</Ceja>
               <H2>Dr. Jorge Arturo Parra Monroy</H2>
-              <p className="mt-2 text-lg text-[var(--suave)]">Cirujano general</p>
-              <ol className="mt-8 space-y-0 border-l-2 border-[var(--linea)]">
+              <p className="mt-1 text-[var(--suave)]">Cirujano general</p>
+              <ol className="mt-7 border-l-2 border-[var(--linea)]">
                 {[
                   ['Universidad de Guadalajara', 'Egresado.'],
                   ['Hospital Civil de Tepic', 'Especialidad en Cirugía General.'],
                   ['Hospital Sant Pau, Barcelona', 'Fellow de Cirugía Laparoscópica, avalado por la Universidad Autónoma de Barcelona.'],
                   [
                     'Asociaciones',
-                    'Miembro de la Asociación Mexicana de Cirugía General, con certificación vigente como cirujano general, y de la Asociación Mexicana de Cirugía Endoscópica.',
+                    'Asociación Mexicana de Cirugía General, con certificación vigente como cirujano general, y Asociación Mexicana de Cirugía Endoscópica.',
                   ],
                 ].map(([t, d]) => (
-                  <li key={t} className="relative pb-6 pl-6 last:pb-0">
-                    <span aria-hidden="true" className="absolute -left-[7px] top-2 h-3 w-3 rounded-full border-2 border-white bg-[var(--acento)]" />
-                    <p className="font-bold text-[var(--tinta)]">{t}</p>
-                    <p className="text-[var(--suave)]">{d}</p>
+                  <li key={t} className="relative pb-5 pl-6 last:pb-0">
+                    <span aria-hidden="true" className="absolute -left-[7px] top-[0.55em] h-3 w-3 rounded-full border-2 border-[var(--hueso)] bg-[var(--acento)]" />
+                    <p className="font-bold leading-snug text-[var(--tinta)]">{t}</p>
+                    <p className="text-[16px] leading-snug text-[var(--suave)]">{d}</p>
                   </li>
                 ))}
               </ol>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <span className="rounded-xl border border-[var(--linea)] bg-white px-4 py-2 text-[15px]">
+              <div className="mt-7 flex flex-wrap items-center gap-2.5">
+                <span className="rounded-xl border border-[var(--linea)] bg-white px-3.5 py-2 text-[15px]">
                   Cédula profesional <strong className="text-[var(--tinta)]">9929191</strong>
                 </span>
-                <span className="rounded-xl border border-[var(--linea)] bg-white px-4 py-2 text-[15px]">
+                <span className="rounded-xl border border-[var(--linea)] bg-white px-3.5 py-2 text-[15px]">
                   Cédula de especialidad <strong className="text-[var(--tinta)]">7013561</strong>
                 </span>
-                <a href={SEP} target="_blank" rel="noopener noreferrer" className="text-[15px] font-semibold text-[var(--acento)] underline underline-offset-4">
+                <a href={SEP} target="_blank" rel="noopener noreferrer" className="px-1 text-[15px] font-bold text-[var(--acento)] underline underline-offset-4">
                   Verifícalas en la SEP →
                 </a>
               </div>
@@ -364,16 +373,16 @@ export default function CirugiaDeVesiculaPage() {
         </section>
 
         {/* ============ BENEFICIOS ============ */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <section className={SECCION}>
+          <div className={ANCHO}>
             <Aparecer className="max-w-3xl">
               <Ceja>Después de la cirugía</Ceja>
               <H2>Lo que cambia cuando ya no tienes la vesícula enferma</H2>
             </Aparecer>
-            <div className="mt-10 grid gap-4 md:grid-cols-6">
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2">
               {[
-                { t: 'Vuelves a comer tranquilo', d: 'Te sientas a comer sin estar pensando en el cólico.', c: 'md:col-span-4 bg-[var(--tinta)] text-white' },
-                { t: 'Sin la duda', d: 'Dejas de esperar cuándo viene el siguiente dolor.', c: 'md:col-span-2 bg-[var(--acento-suave)]' },
+                { t: 'Vuelves a comer tranquilo', d: 'Te sientas a comer sin estar pensando en el cólico.' },
+                { t: 'Sin la duda', d: 'Dejas de esperar cuándo viene el siguiente dolor.' },
                 {
                   t: 'De regreso a tu rutina',
                   d: (
@@ -381,139 +390,131 @@ export default function CirugiaDeVesiculaPage() {
                       Regresas a tu trabajo y a lo tuyo. <Confirmar>Los días exactos te los da según lo que haces.</Confirmar>
                     </>
                   ),
-                  c: 'md:col-span-3 bg-[var(--hueso)]',
                 },
-                { t: 'Sin sorpresas', d: 'Sabes desde la consulta qué va a pasar, dónde y quién te opera.', c: 'md:col-span-3 bg-[var(--hueso)]' },
+                { t: 'Sin sorpresas', d: 'Sabes desde la consulta qué va a pasar, dónde y quién te opera.' },
               ].map((b, i) => (
-                <Aparecer key={b.t} retraso={i * 80} className={`rounded-2xl p-6 md:p-8 ${b.c}`}>
-                  <p className="font-[family-name:var(--font-titulo)] text-2xl font-bold">{b.t}</p>
-                  <p className={`mt-2 ${b.c.includes('text-white') ? 'text-slate-200' : 'text-[var(--suave)]'}`}>{b.d}</p>
-                </Aparecer>
+                <li key={b.t}>
+                  <Aparecer retraso={i * 70} className="flex h-full gap-4 rounded-2xl border border-[var(--linea)] p-5 md:p-7">
+                    <Check />
+                    <div>
+                      <p className="text-[19px] font-extrabold leading-snug text-[var(--tinta)]">{b.t}</p>
+                      <p className="mt-1 text-[var(--suave)]">{b.d}</p>
+                    </div>
+                  </Aparecer>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
         {/* ============ PRUEBA ============ */}
-        <section className="bg-[var(--hueso)] py-20 md:py-28">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <section className={`bg-[var(--hueso)] ${SECCION}`}>
+          <div className={ANCHO}>
             <Aparecer className="max-w-3xl">
               <Ceja>Lo que dicen sus pacientes</Ceja>
               <H2>78 personas ya le dieron 5 estrellas en Google</H2>
             </Aparecer>
-            <div className="mt-10 grid gap-4 md:grid-cols-[1fr_1fr_1.2fr]">
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
               {[
                 { n: '47', lugar: 'Tepic', dir: 'Paseo de la Loma 407', url: MAPS_TEPIC },
                 { n: '31', lugar: 'Puerto Vallarta', dir: 'Hospital CMQ Premiere', url: MAPS_PV },
               ].map((r, i) => (
-                <Aparecer key={r.lugar} retraso={i * 80} className="rounded-2xl bg-white p-6 md:p-8">
-                  <p className="font-[family-name:var(--font-titulo)] text-6xl font-extrabold tracking-tight text-[var(--tinta)]">5.0</p>
-                  <Estrellas className="mt-2 text-xl" />
+                <Aparecer key={r.lugar} retraso={i * 80} className="flex flex-col rounded-2xl bg-white p-6 md:p-7">
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-5xl font-extrabold tracking-tight text-[var(--tinta)]">5.0</span>
+                    <Estrellas className="text-lg" />
+                  </div>
                   <p className="mt-3 font-bold text-[var(--tinta)]">
                     {r.n} reseñas · {r.lugar}
                   </p>
-                  <p className="text-[var(--suave)]">{r.dir}</p>
-                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-[var(--acento)] underline underline-offset-4">
+                  <p className="text-[16px] text-[var(--suave)]">{r.dir}</p>
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="mt-auto pt-4 text-[15px] font-bold text-[var(--acento)] underline underline-offset-4">
                     Ver reseñas en Google →
                   </a>
                 </Aparecer>
               ))}
-              <Aparecer retraso={160} className="flex flex-col justify-center rounded-2xl bg-[var(--tinta)] p-6 text-white md:p-8">
-                <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#7FD3E0]">Lo que más repiten</p>
-                <p className="mt-3 font-[family-name:var(--font-titulo)] text-2xl font-semibold leading-snug">
-                  “Explica muy bien en consulta.”
-                </p>
-                <p className="mt-2 font-[family-name:var(--font-titulo)] text-2xl font-semibold leading-snug">
-                  “Seguimiento de principio a fin.”
-                </p>
-                <p className="mt-4 text-sm text-slate-400">Resumen de reseñas de Google Maps, revisado el 1 de diciembre de 2026.</p>
+              <Aparecer retraso={160} className="rounded-2xl bg-[var(--tinta)] p-6 text-white md:p-7">
+                <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#7FD3E0]">Lo que más repiten</p>
+                <p className="mt-4 text-[21px] font-bold leading-snug">“Explica muy bien en consulta.”</p>
+                <p className="mt-3 text-[21px] font-bold leading-snug">“Seguimiento de principio a fin.”</p>
+                <p className="mt-4 text-[13px] text-slate-400">Resumen de reseñas de Google Maps, 1 de diciembre de 2026.</p>
               </Aparecer>
             </div>
           </div>
         </section>
 
         {/* ============ OFERTA ============ */}
-        <section className="relative overflow-hidden py-20 md:py-28">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-2xl bg-[var(--tinta)] text-white">
-              <Image
-                src="/images/cirugia-laparoscopica.jpg"
-                alt=""
-                fill
-                sizes="(min-width: 1152px) 1152px, 100vw"
-                className="object-cover opacity-20"
-              />
-              <div className="relative grid gap-10 p-6 md:grid-cols-[1.1fr_1fr] md:p-12">
-                <Aparecer>
-                  <Ceja claro>Tu valoración</Ceja>
-                  <H2 claro>En tu valoración sales sabiendo qué hacer con tu vesícula</H2>
-                  <BotonWA telefono={TEL} mensaje={MENSAJE} texto={BOTON} source="vesicula_oferta" variante="claro" className="mt-8 w-full sm:w-auto" />
-                  <PruebaBajoBoton claro />
-                </Aparecer>
-                <Aparecer retraso={120}>
-                  <ol className="space-y-4">
-                    {[
-                      <Confirmar key="a">Revisa tus estudios. Si todavía no tienes ultrasonido, te dice cuál hacerte.</Confirmar>,
-                      <span key="b">Te explica si tu vesícula se tiene que operar y por qué.</span>,
-                      <Confirmar key="c">Si sí, te dice cómo sería la cirugía, dónde y cuánto cuesta todo.</Confirmar>,
-                    ].map((it, i) => (
-                      <li key={i} className="flex gap-4 rounded-2xl bg-white/10 p-4 backdrop-blur-sm">
-                        <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white font-[family-name:var(--font-titulo)] font-extrabold text-[var(--tinta)]">
-                          {i + 1}
-                        </span>
-                        <span className="pt-1 text-slate-100">{it}</span>
-                      </li>
-                    ))}
-                  </ol>
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                    {[
-                      { c: 'Tepic', d: 'Paseo de la Loma 407, Centro', u: MAPS_TEPIC },
-                      { c: 'Puerto Vallarta', d: 'Hospital CMQ Premiere', u: MAPS_PV },
-                    ].map((l) => (
-                      <a
-                        key={l.c}
-                        href={l.u}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group rounded-2xl border border-white/20 p-4 transition-colors hover:bg-white/10"
-                      >
-                        <p className="font-bold text-white">{l.c}</p>
-                        <p className="text-[15px] text-slate-300">{l.d}</p>
-                        <p className="mt-2 text-sm font-semibold text-[#7FD3E0]">
-                          Cómo llegar <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                        </p>
-                      </a>
-                    ))}
-                  </div>
-                </Aparecer>
+        <section className={SECCION}>
+          <div className={ANCHO}>
+            <div className="grid overflow-hidden rounded-2xl bg-[var(--tinta)] text-white md:grid-cols-[1.15fr_1fr]">
+              <Aparecer className="p-6 md:p-12">
+                <Ceja claro>Tu valoración</Ceja>
+                <H2 claro>En tu valoración sales sabiendo qué hacer con tu vesícula</H2>
+                <ol className="mt-7 space-y-4">
+                  {[
+                    <Confirmar key="a">Revisa tus estudios. Si todavía no tienes ultrasonido, te dice cuál hacerte.</Confirmar>,
+                    <span key="b">Te explica si tu vesícula se tiene que operar y por qué.</span>,
+                    <Confirmar key="c">Si sí, te dice cómo sería la cirugía, dónde y cuánto cuesta todo.</Confirmar>,
+                  ].map((it, i) => (
+                    <li key={i} className="flex gap-4">
+                      <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white text-[15px] font-extrabold text-[var(--tinta)]">
+                        {i + 1}
+                      </span>
+                      <span className="pt-0.5 text-slate-100">{it}</span>
+                    </li>
+                  ))}
+                </ol>
+                <BotonWA telefono={TEL} mensaje={MENSAJE} texto={BOTON} source="vesicula_oferta" variante="claro" className="mt-8 w-full sm:w-auto" />
+                <PruebaBajoBoton claro />
+              </Aparecer>
+              <div className="flex flex-col justify-center gap-3 bg-white/[0.06] p-6 md:p-10">
+                <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#7FD3E0]">Dónde da consulta</p>
+                {[
+                  { c: 'Tepic', d: 'Paseo de la Loma 407, Centro', u: MAPS_TEPIC },
+                  { c: 'Puerto Vallarta', d: 'Hospital CMQ Premiere, Av. Francisco Villa 1749', u: MAPS_PV },
+                ].map((l) => (
+                  <a
+                    key={l.c}
+                    href={l.u}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col gap-2 rounded-2xl border border-white/15 p-5 transition-colors hover:bg-white/10"
+                  >
+                    <span>
+                      <span className="block text-[18px] font-bold text-white">{l.c}</span>
+                      <span className="block text-[15px] leading-snug text-slate-300">{l.d}</span>
+                    </span>
+                    <span className="flex-none text-[14px] font-bold text-[#7FD3E0]">
+                      Cómo llegar <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
         {/* ============ QUITAR RIESGO (sin garantía) ============ */}
-        <section className="pb-20 md:pb-28">
-          <Aparecer className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--acento-suave)] text-2xl text-[var(--acento)]" aria-hidden="true">
-              ✓
-            </span>
-            <H2 className="mt-5">Si no te tienes que operar, te lo decimos</H2>
-            <p className="mt-5 text-lg text-[var(--suave)]">
-              <Confirmar>No todas las piedras se operan. Si en tu caso no hace falta, el Dr. Parra te lo dice y te explica cómo cuidarte.</Confirmar>
-            </p>
-            <p className="mt-3 text-lg text-[var(--suave)]">Lo que sí no conviene es seguir esperando el siguiente cólico sin saber qué tienes.</p>
+        <section className="pb-16 md:pb-24">
+          <Aparecer className="mx-auto max-w-3xl px-4 sm:px-6">
+            <div className="rounded-2xl border-2 border-[var(--acento)] p-6 md:p-10">
+              <H2 className="mt-0">Si no te tienes que operar, te lo decimos</H2>
+              <p className="mt-4 text-[var(--suave)]">
+                <Confirmar>No todas las piedras se operan. Si en tu caso no hace falta, el Dr. Parra te lo dice y te explica cómo cuidarte.</Confirmar>
+              </p>
+              <p className="mt-3 text-[var(--suave)]">Lo que sí no conviene es seguir esperando el siguiente cólico sin saber qué tienes.</p>
+            </div>
           </Aparecer>
         </section>
 
         {/* ============ SIGUIENTE PASO ============ */}
-        <section className="bg-[var(--hueso)] py-20 md:py-28">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <section className={`bg-[var(--hueso)] ${SECCION}`}>
+          <div className={ANCHO}>
             <Aparecer className="max-w-3xl">
               <Ceja>Cómo agendar</Ceja>
               <H2>Así agendas, en menos de un minuto</H2>
             </Aparecer>
-            <ol className="relative mt-12 grid gap-8 md:grid-cols-4 md:gap-6">
-              <span aria-hidden="true" className="absolute left-[22px] top-2 h-[calc(100%-1rem)] w-0.5 bg-[var(--linea)] md:left-0 md:top-[22px] md:h-0.5 md:w-full" />
+            <ol className="mt-10 grid gap-4 md:grid-cols-4">
               {[
                 'Tocas el botón y se abre WhatsApp con tu mensaje ya escrito.',
                 <span key="2">
@@ -523,41 +524,43 @@ export default function CirugiaDeVesiculaPage() {
                 'Llegas a tu consulta con tus estudios, si los tienes.',
                 'Sales sabiendo si te tienes que operar, cómo y cuándo.',
               ].map((paso, i) => (
-                <Aparecer key={i} retraso={i * 90} className="relative flex gap-5 md:block">
-                  <span className="relative z-10 flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[var(--acento)] font-[family-name:var(--font-titulo)] text-lg font-extrabold text-white ring-8 ring-[var(--hueso)]">
-                    {i + 1}
-                  </span>
-                  <p className="pt-2 text-[var(--texto)] md:mt-5 md:pt-0">{paso}</p>
-                </Aparecer>
+                <li key={i}>
+                  <Aparecer retraso={i * 80} className="flex h-full gap-4 rounded-2xl bg-white p-5 md:block md:p-6">
+                    <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[var(--acento)] text-[15px] font-extrabold text-white">
+                      {i + 1}
+                    </span>
+                    <p className="pt-2 text-[16px] leading-snug text-[var(--texto)] md:mt-4 md:pt-0">{paso}</p>
+                  </Aparecer>
+                </li>
               ))}
             </ol>
-            <div className="mt-12">
+            <div className="mt-10">
               <BotonWA telefono={TEL} mensaje={MENSAJE} texto={BOTON} source="vesicula_pasos" className="w-full sm:w-auto" />
             </div>
           </div>
         </section>
 
         {/* ============ PREGUNTAS FRECUENTES ============ */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1fr_1.6fr] lg:px-8">
+        <section className={SECCION}>
+          <div className={`${ANCHO} grid gap-8 md:grid-cols-[1fr_1.7fr] md:gap-14`}>
             <Aparecer>
               <Ceja>Dudas</Ceja>
               <H2>Preguntas frecuentes</H2>
-              <p className="mt-4 text-[var(--suave)]">¿Tienes otra? Escríbele al Dr. Parra por WhatsApp.</p>
+              <p className="mt-3 text-[var(--suave)]">¿Tienes otra? Escríbele al Dr. Parra por WhatsApp.</p>
             </Aparecer>
             <div className="divide-y divide-[var(--linea)] border-y border-[var(--linea)]">
               {FAQ.map((f) => (
-                <details key={f.q} className="group py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-left font-[family-name:var(--font-titulo)] text-xl font-bold text-[var(--tinta)] [&::-webkit-details-marker]:hidden">
+                <details key={f.q} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-[17px] font-bold leading-snug text-[var(--tinta)] md:text-[18px] [&::-webkit-details-marker]:hidden">
                     {f.q}
                     <span
                       aria-hidden="true"
-                      className="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-[var(--linea)] text-xl text-[var(--acento)] transition-transform duration-300 group-open:rotate-45"
+                      className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-[var(--hueso)] text-lg text-[var(--acento)] transition-transform duration-300 group-open:rotate-45"
                     >
                       +
                     </span>
                   </summary>
-                  <div className="pr-12 pt-3 text-[var(--suave)]">{f.a}</div>
+                  <div className="pb-5 pr-10 text-[16px] text-[var(--suave)]">{f.a}</div>
                 </details>
               ))}
             </div>
@@ -565,16 +568,15 @@ export default function CirugiaDeVesiculaPage() {
         </section>
 
         {/* ============ P. D. ============ */}
-        <section className="pb-24 md:pb-32">
+        <section className="pb-20 md:pb-28">
           <Aparecer className="mx-auto max-w-3xl px-4 sm:px-6">
-            <div className="rounded-2xl border border-[var(--linea)] p-6 md:p-10">
-              <p className="text-lg text-[var(--texto)]">
-                <strong className="font-[family-name:var(--font-titulo)] text-[var(--tinta)]">P. D.</strong> Si ya te dijeron que tienes piedras en la
-                vesícula, cuidarte te calma pero no las quita. En una valoración con el Dr. Parra sales sabiendo si te tienes que operar, cómo
-                sería por laparoscopía y quién te va a dar seguimiento. Lo que pierdes si esperas es seguir comiendo con miedo al siguiente
-                cólico.
+            <div className="rounded-2xl bg-[var(--hueso)] p-6 md:p-10">
+              <p className="text-[var(--texto)]">
+                <strong className="text-[var(--tinta)]">P. D.</strong> Si ya te dijeron que tienes piedras en la vesícula, cuidarte te calma pero no
+                las quita. En una valoración con el Dr. Parra sales sabiendo si te tienes que operar, cómo sería por laparoscopía y quién te va a
+                dar seguimiento. Lo que pierdes si esperas es seguir comiendo con miedo al siguiente cólico.
               </p>
-              <BotonWA telefono={TEL} mensaje={MENSAJE} texto={BOTON} source="vesicula_pd" className="mt-8 w-full sm:w-auto" />
+              <BotonWA telefono={TEL} mensaje={MENSAJE} texto={BOTON} source="vesicula_pd" className="mt-7 w-full sm:w-auto" />
               <PruebaBajoBoton />
             </div>
           </Aparecer>
@@ -589,7 +591,7 @@ export default function CirugiaDeVesiculaPage() {
         >
           Llamar
         </a>
-        <BotonWA telefono={TEL} mensaje={MENSAJE} texto="WhatsApp" source="vesicula_barra" className="min-h-[52px] flex-[2] px-3" />
+        <BotonWA telefono={TEL} mensaje={MENSAJE} texto="WhatsApp" source="vesicula_barra" sinFlecha className="min-h-[52px] flex-[2] px-3" />
       </div>
     </>
   );
