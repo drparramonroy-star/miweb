@@ -167,7 +167,6 @@ export function Comparador({
   etiquetaDespues: string;
 }) {
   const [lado, setLado] = useState<'antes' | 'despues'>('despues');
-  const items = lado === 'antes' ? antes : despues;
   return (
     <div>
       <div role="tablist" className="grid w-full grid-cols-2 rounded-2xl bg-[var(--hueso)] p-1.5 sm:inline-grid sm:w-auto">
@@ -175,6 +174,7 @@ export function Comparador({
           <button
             key={k}
             role="tab"
+            data-lado-tab={k}
             aria-selected={lado === k}
             onClick={() => {
               setLado(k);
@@ -188,30 +188,33 @@ export function Comparador({
           </button>
         ))}
       </div>
-      <ul key={lado} className="mt-6 grid gap-4 md:grid-cols-2">
-        {items.map((it, i) => (
-          <li
-            key={it.t}
-            style={{ animationDelay: `${i * 60}ms` }}
-            className={`animate-[entrar_.45s_ease-out_both] rounded-2xl border p-5 md:p-6 ${
-              lado === 'antes' ? 'border-[var(--linea)] bg-white' : 'border-transparent bg-[var(--tinta)] text-white'
-            }`}
-          >
-            <p className={`flex items-center gap-2 font-bold ${lado === 'antes' ? 'text-[var(--tinta)]' : 'text-white'}`}>
-              <span
-                aria-hidden="true"
-                className={`flex h-7 w-7 items-center justify-center rounded-full text-sm ${
-                  lado === 'antes' ? 'bg-slate-100 text-slate-500' : 'bg-[var(--acento)] text-white'
-                }`}
-              >
-                {lado === 'antes' ? '✕' : '✓'}
-              </span>
-              {it.t}
-            </p>
-            <p className={`mt-2 text-[16px] leading-snug ${lado === 'antes' ? 'text-[var(--suave)]' : 'text-slate-200'}`}>{it.d}</p>
-          </li>
-        ))}
-      </ul>
+      {/* Los dos lados quedan en la página (el que no se ve, oculto): así todo el texto existe desde el inicio. */}
+      {(['antes', 'despues'] as const).map((l) => (
+        <ul key={l === lado ? `${l}-activo` : l} data-lado={l} hidden={l !== lado} className="mt-6 grid gap-4 md:grid-cols-2">
+          {(l === 'antes' ? antes : despues).map((it, i) => (
+            <li
+              key={it.t}
+              style={{ animationDelay: `${i * 60}ms` }}
+              className={`animate-[entrar_.45s_ease-out_both] rounded-2xl border p-5 md:p-6 ${
+                l === 'antes' ? 'border-[var(--linea)] bg-white' : 'border-transparent bg-[var(--tinta)] text-white'
+              }`}
+            >
+              <p className={`flex items-center gap-2 font-bold ${l === 'antes' ? 'text-[var(--tinta)]' : 'text-white'}`}>
+                <span
+                  aria-hidden="true"
+                  className={`flex h-7 w-7 items-center justify-center rounded-full text-sm ${
+                    l === 'antes' ? 'bg-slate-100 text-slate-500' : 'bg-[var(--acento)] text-white'
+                  }`}
+                >
+                  {l === 'antes' ? '✕' : '✓'}
+                </span>
+                {it.t}
+              </p>
+              <p className={`mt-2 text-[16px] leading-snug ${l === 'antes' ? 'text-[var(--suave)]' : 'text-slate-200'}`}>{it.d}</p>
+            </li>
+          ))}
+        </ul>
+      ))}
     </div>
   );
 }

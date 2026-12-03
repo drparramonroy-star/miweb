@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 function Confirmar({ children }: { children: React.ReactNode }) {
   if (!MOSTRAR_PENDIENTES) return <>{children}</>;
   return (
-    <span className="rounded bg-amber-100 px-0.5 text-slate-900 underline decoration-amber-500 decoration-dotted underline-offset-4 [box-decoration-break:clone]">
+    <span data-confirmar className="rounded bg-amber-100 px-0.5 text-slate-900 underline decoration-amber-500 decoration-dotted underline-offset-4 [box-decoration-break:clone]">
       {children}
       <sup className="ml-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">confirmar</sup>
     </span>
