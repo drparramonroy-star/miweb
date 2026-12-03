@@ -23,12 +23,13 @@ const BOTON = 'Quiero mi valoración de vesícula';
 const MAPS_TEPIC = 'https://www.google.com/maps/search/?api=1&query=Dr.%20Jorge%20Arturo%20Parra%20Monroy&query_place_id=ChIJPTIDFRU3J4QRbdAR2rjcJig';
 const MAPS_PV = 'https://www.google.com/maps/search/?api=1&query=Dr.%20Jorge%20Parra&query_place_id=ChIJQ6wBdlBFIYQRHAUGBB9j4cQ';
 const SEP = 'https://www.cedulaprofesional.sep.gob.mx/';
+const CONSEJO = 'https://www.cmcgac.org.mx/cgi-bin/DirectorioMedicos';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: 'Cirugía de Vesícula en Tepic y Puerto Vallarta | Dr. Jorge Parra',
   description:
-    'Piedras en la vesícula: valoración y cirugía por laparoscopía con el Dr. Jorge Arturo Parra Monroy, cirujano general. Consulta en Tepic y Puerto Vallarta.',
+    'Piedras en la vesícula (litiasis vesicular) y colecistitis: valoración y cirugía por laparoscopía con el Dr. Jorge Arturo Parra Monroy, cirujano general. Consulta en Tepic y Puerto Vallarta.',
   alternates: { canonical: '/cirugia-de-vesicula' },
   openGraph: {
     title: 'Cirugía de vesícula por laparoscopía | Dr. Jorge Parra',
@@ -102,7 +103,7 @@ function PruebaBajoBoton({ claro = false }: { claro?: boolean }) {
       <p className="whitespace-nowrap">
         <Estrellas /> <strong className={claro ? 'text-white' : 'text-[var(--tinta)]'}>5.0</strong> con 78 reseñas en Google
       </p>
-      <p>Cédula de especialidad en Cirugía General 7013561</p>
+      <p>Certificado por el Consejo Mexicano de Cirugía General</p>
     </div>
   );
 }
@@ -124,7 +125,8 @@ const OPCIONES: OpcionMolestia[] = [
     etiqueta: 'Ya me dijeron que tengo piedras',
     texto: (
       <>
-        Lleva tu ultrasonido. Sales sabiendo si se opera, cómo sería por laparoscopía{' '}
+        Si tu ultrasonido dice «litiasis vesicular» o «litos», son las piedras. Llévalo: sales sabiendo si se opera, cómo sería por
+        laparoscopía{' '}
         <Confirmar>y cuánto cuesta todo.</Confirmar>
       </>
     ),
@@ -170,7 +172,7 @@ const SOLUCION = [
     t: 'Opera por laparoscopía',
     d: (
       <>
-        Por heridas pequeñas, sin abrir. <Confirmar>La recuperación suele ser más rápida que en la cirugía abierta.</Confirmar>
+        Por heridas de menos de 1.5 cm. <Confirmar>La recuperación suele ser más rápida que en la cirugía abierta.</Confirmar>
       </>
     ),
   },
@@ -179,6 +181,10 @@ const SOLUCION = [
 ];
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
+  {
+    q: 'Mi ultrasonido dice «litiasis vesicular», ¿qué es?',
+    a: 'Es el nombre médico de las piedras en la vesícula; también les dicen litos. Y cuando la vesícula se inflama, se llama colecistitis.',
+  },
   {
     q: '¿Se pueden quitar las piedras sin operación?',
     a: (
@@ -222,7 +228,7 @@ export default function CirugiaDeVesiculaPage() {
                 <span className="block whitespace-nowrap font-bold text-[var(--tinta)]">
                   <Estrellas /> 5.0 con 78 reseñas en Google
                 </span>
-                <span className="mt-1 block text-[var(--suave)]">Cirujano general en Tepic y Puerto Vallarta</span>
+                <span className="mt-1 block text-[var(--suave)]">Cirujano general certificado en Tepic y Puerto Vallarta</span>
               </p>
               <h1 className="mt-5 text-balance text-[2.15rem] font-extrabold leading-[1.1] tracking-[-0.025em] text-[var(--tinta)] md:text-[3.1rem]">
                 Piedras en la vesícula: <span className="text-[var(--acento)]">vuelve a comer sin miedo al cólico</span>, con cirugía por
@@ -261,7 +267,7 @@ export default function CirugiaDeVesiculaPage() {
           </div>
 
           <ul className={`${ANCHO} mt-10 grid gap-3 sm:grid-cols-3`}>
-            {['Cirugía por laparoscopía, sin abrir', 'El mismo cirujano te valora, opera y da seguimiento', 'Consulta en Tepic y Puerto Vallarta'].map((t) => (
+            {['Por laparoscopía: heridas de menos de 1.5 cm', 'El mismo cirujano te valora, opera y da seguimiento', 'Consulta en Tepic y Puerto Vallarta'].map((t) => (
               <li key={t} className="flex items-start gap-3 rounded-2xl bg-white px-4 py-3.5 text-[15px] font-semibold leading-snug text-[var(--tinta)]">
                 <Check /> {t}
               </li>
@@ -396,10 +402,8 @@ export default function CirugiaDeVesiculaPage() {
                   ['Universidad de Guadalajara', 'Egresado.'],
                   ['Hospital Civil de Tepic', 'Especialidad en Cirugía General.'],
                   ['Hospital Sant Pau, Barcelona', 'Fellow de Cirugía Laparoscópica, avalado por la Universidad Autónoma de Barcelona.'],
-                  [
-                    'Asociaciones',
-                    'Asociación Mexicana de Cirugía General, con certificación vigente como cirujano general, y Asociación Mexicana de Cirugía Endoscópica.',
-                  ],
+                  ['Consejo Mexicano de Cirugía General', 'Certificado como cirujano general y en cirugía bariátrica, vigente hasta 2031.'],
+                  ['Asociaciones', 'Asociación Mexicana de Cirugía General y Asociación Mexicana de Cirugía Endoscópica.'],
                 ].map(([t, d]) => (
                   <li key={t} className="relative pb-5 pl-6 last:pb-0">
                     <span aria-hidden="true" className="absolute -left-[7px] top-[0.55em] h-3 w-3 rounded-full border-2 border-[var(--hueso)] bg-[var(--acento)]" />
@@ -417,6 +421,9 @@ export default function CirugiaDeVesiculaPage() {
                 </span>
                 <a href={SEP} target="_blank" rel="noopener noreferrer" className="px-1 text-[15px] font-bold text-[var(--acento)] underline underline-offset-4">
                   Verifícalas en la SEP →
+                </a>
+                <a href={CONSEJO} target="_blank" rel="noopener noreferrer" className="px-1 text-[15px] font-bold text-[var(--acento)] underline underline-offset-4">
+                  Verifica su certificación en el Consejo →
                 </a>
               </div>
             </Aparecer>

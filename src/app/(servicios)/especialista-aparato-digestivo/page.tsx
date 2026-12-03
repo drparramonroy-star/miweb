@@ -24,6 +24,7 @@ const BOTON = 'Quiero encontrar la causa';
 const MAPS_TEPIC = 'https://www.google.com/maps/search/?api=1&query=Dr.%20Jorge%20Arturo%20Parra%20Monroy&query_place_id=ChIJPTIDFRU3J4QRbdAR2rjcJig';
 const MAPS_PV = 'https://www.google.com/maps/search/?api=1&query=Dr.%20Jorge%20Parra&query_place_id=ChIJQ6wBdlBFIYQRHAUGBB9j4cQ';
 const SEP = 'https://www.cedulaprofesional.sep.gob.mx/';
+const CONSEJO = 'https://www.cmcgac.org.mx/cgi-bin/DirectorioMedicos';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -103,7 +104,7 @@ function PruebaBajoBoton({ claro = false }: { claro?: boolean }) {
       <p className="whitespace-nowrap">
         <Estrellas /> <strong className={claro ? 'text-white' : 'text-[var(--tinta)]'}>5.0</strong> con 78 reseñas en Google
       </p>
-      <p>Cédula de especialidad en Cirugía General 7013561</p>
+      <p>Certificado por el Consejo Mexicano de Cirugía General</p>
     </div>
   );
 }
@@ -442,10 +443,8 @@ export default function EspecialistaAparatoDigestivoPage() {
                   ['Universidad de Guadalajara', 'Egresado.'],
                   ['Hospital Civil de Tepic', 'Especialidad en Cirugía General.'],
                   ['Hospital Sant Pau, Barcelona', 'Fellow de Cirugía Laparoscópica, avalado por la Universidad Autónoma de Barcelona.'],
-                  [
-                    'Asociaciones',
-                    'Asociación Mexicana de Cirugía General, con certificación vigente como cirujano general, y Asociación Mexicana de Cirugía Endoscópica.',
-                  ],
+                  ['Consejo Mexicano de Cirugía General', 'Certificado como cirujano general y en cirugía bariátrica, vigente hasta 2031.'],
+                  ['Asociaciones', 'Asociación Mexicana de Cirugía General y Asociación Mexicana de Cirugía Endoscópica.'],
                 ].map(([t, d]) => (
                   <li key={t} className="relative pb-5 pl-6 last:pb-0">
                     <span aria-hidden="true" className="absolute -left-[7px] top-[0.55em] h-3 w-3 rounded-full border-2 border-[var(--hueso)] bg-[var(--acento)]" />
@@ -463,6 +462,9 @@ export default function EspecialistaAparatoDigestivoPage() {
                 </span>
                 <a href={SEP} target="_blank" rel="noopener noreferrer" className="px-1 text-[15px] font-bold text-[var(--acento)] underline underline-offset-4">
                   Verifícalas en la SEP →
+                </a>
+                <a href={CONSEJO} target="_blank" rel="noopener noreferrer" className="px-1 text-[15px] font-bold text-[var(--acento)] underline underline-offset-4">
+                  Verifica su certificación en el Consejo →
                 </a>
               </div>
             </Aparecer>
