@@ -384,10 +384,10 @@ export default function CirugiaDeVesiculaPage() {
             <Aparecer className="mx-auto w-full max-w-[300px] md:max-w-none">
               <div className="overflow-hidden rounded-2xl bg-gradient-to-b from-white to-[var(--acento-suave)]">
                 <Image
-                  src="/images/dr-jorge-parra.png"
+                  src="/images/dr-jorge-parra-retrato.webp"
                   alt="Dr. Jorge Arturo Parra Monroy, cirujano general"
-                  width={900}
-                  height={900}
+                  width={720}
+                  height={1080}
                   sizes="(min-width: 768px) 360px, 300px"
                   className="h-auto w-full"
                 />

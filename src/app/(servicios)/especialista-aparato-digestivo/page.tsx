@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Cirujano especialista en aparato digestivo | Dr. Jorge Parra',
     description: 'Si la pastilla ya no te sirve, encuentra la causa. Consulta en Tepic y Puerto Vallarta.',
     url: `${SITE_CONFIG.url}/especialista-aparato-digestivo`,
-    images: ['/images/dr-jorge-parra.png'],
+    images: ['/images/dr-jorge-parra-og.jpg'],
     locale: 'es_MX',
     type: 'website',
   },
@@ -236,13 +236,13 @@ export default function EspecialistaAparatoDigestivoPage() {
             <div className="relative row-start-2 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
               <div className="overflow-hidden rounded-2xl bg-gradient-to-b from-white to-[var(--acento-suave)] shadow-[0_30px_70px_-35px_rgba(14,36,51,0.6)]">
                 <Image
-                  src="/images/dr-jorge-parra.png"
+                  src="/images/dr-jorge-parra-retrato.webp"
                   alt="Dr. Jorge Arturo Parra Monroy, cirujano especialista en aparato digestivo"
-                  width={900}
-                  height={900}
+                  width={720}
+                  height={1080}
                   priority
                   sizes="(min-width: 768px) 520px, 100vw"
-                  className="aspect-[4/3] h-auto w-full object-cover object-[50%_18%]"
+                  className="aspect-[4/3] h-auto w-full object-cover object-[50%_22%]"
                 />
               </div>
               <p className="absolute bottom-3 left-3 rounded-xl bg-white/95 px-3 py-2 text-[13px] font-semibold leading-tight text-[var(--tinta)] shadow-lg md:bottom-4 md:left-4">
