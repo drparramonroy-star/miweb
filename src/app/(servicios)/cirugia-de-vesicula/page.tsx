@@ -15,7 +15,7 @@ import { Enfasis, MomentosDolor, Pensamiento } from '../../../../components/serv
  * MOSTRAR_PENDIENTES marca en amarillo lo que el Dr. Parra tiene que confirmar.
  * Antes de publicar: false, y se borra lo que no confirme.
  */
-const MOSTRAR_PENDIENTES = true;
+const MOSTRAR_PENDIENTES = false;
 
 const TEL = SITE_CONFIG.phone;
 const MENSAJE = 'Hola, Dr. Parra. Vi su anuncio y quiero una valoración por problemas de vesícula.';

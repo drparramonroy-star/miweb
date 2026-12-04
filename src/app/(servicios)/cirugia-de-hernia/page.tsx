@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { notFound } from 'next/navigation';
 import { SITE_CONFIG } from '../../../../content/config';
 import { Aparecer, BotonWA, Cabecera, Comparador, TarjetasMolestia, type OpcionMolestia } from '../../../../components/servicios/interactivos';
 import { FloatingWhatsAppButton } from '../../../../components/common/FloatingWhatsAppButton';
@@ -17,6 +18,10 @@ import { Enfasis, MomentosDolor, Pensamiento } from '../../../../components/serv
  */
 const MOSTRAR_PENDIENTES = true;
 
+/* Hernia sale después (falta que el Dr. Parra confirme lo amarillo). Mientras sea false, en el sitio
+ * da 404 y no se indexa; la copia de revisión la enciende al desplegar (preparar.py). */
+const PUBLICADA = false;
+
 const TEL = SITE_CONFIG.phone;
 const MENSAJE = 'Hola, Dr. Parra. Vi su anuncio y quiero una valoración por una hernia.';
 const BOTON = 'Quiero que revisen mi hernia';
@@ -31,6 +36,7 @@ export const metadata: Metadata = {
   description:
     'Hernia inguinal, umbilical o abdominal: valoración y cirugía con el Dr. Jorge Arturo Parra Monroy, cirujano general. Consulta en Tepic y Puerto Vallarta.',
   alternates: { canonical: '/cirugia-de-hernia' },
+  robots: PUBLICADA ? undefined : { index: false, follow: false },
   openGraph: {
     title: 'Cirugía de hernia | Dr. Jorge Parra',
     description: 'Vuelve a cargar sin miedo a la bolita. Consulta en Tepic y Puerto Vallarta.',
@@ -215,6 +221,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
 ];
 
 export default function CirugiaDeHerniaPage() {
+  if (!PUBLICADA) notFound();
   return (
     <>
       <Cabecera />

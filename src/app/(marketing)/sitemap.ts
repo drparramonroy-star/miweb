@@ -21,12 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
-    {
-      url: `${SITE_CONFIG.url}/cirugia-de-hernia`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
+    // /cirugia-de-hernia entra cuando se publique (PUBLICADA en su página).
     {
       url: `${SITE_CONFIG.url}/especialista-aparato-digestivo`,
       lastModified: new Date(),

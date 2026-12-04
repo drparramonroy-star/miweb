@@ -1,15 +1,14 @@
 import React from 'react';
+import '@fontsource-variable/manrope';
 import { SITE_CONFIG } from '../../../content/config';
 import { getMedicalBusinessSchema } from '../../../lib/seo/jsonld';
 
 /*
  * Molde de las páginas de servicio (vesícula, hernia, aparato digestivo).
  * Sin el menú del sitio: quien llega de un anuncio no se distrae.
- * Tipografía: Manrope (una sola familia para títulos y texto).
- * BOCETO: se cargan de Google Fonts porque next/font/google truena con Turbopack en
- * Next 16.1.6. PENDIENTE antes de publicar: alojarlas en el sitio (next/font/local, woff2).
+ * Tipografía: Manrope variable, alojada en el propio sitio (@fontsource-variable/manrope, woff2):
+ * sin pedirla a Google Fonts. (next/font/google truena con Turbopack en Next 16.1.6.)
  */
-const FUENTES = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap';
 
 export default function ServiciosLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -25,14 +24,11 @@ export default function ServiciosLayout({ children }: { children: React.ReactNod
           '--acento': '#0B7C8E',
           '--acento-fuerte': '#086675',
           '--acento-suave': '#E3F3F5',
-          '--font-titulo': "'Manrope', ui-sans-serif, system-ui, sans-serif",
-          '--font-cuerpo': "'Manrope', ui-sans-serif, system-ui, sans-serif",
+          '--font-titulo': "'Manrope Variable', ui-sans-serif, system-ui, sans-serif",
+          '--font-cuerpo': "'Manrope Variable', ui-sans-serif, system-ui, sans-serif",
         } as React.CSSProperties
       }
     >
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="stylesheet" href={FUENTES} precedence="default" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getMedicalBusinessSchema()) }}
