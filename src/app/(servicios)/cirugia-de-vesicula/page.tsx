@@ -125,9 +125,8 @@ const OPCIONES: OpcionMolestia[] = [
     etiqueta: 'Ya me dijeron que tengo piedras',
     texto: (
       <>
-        Si tu ultrasonido dice «litiasis vesicular» o «litos», son las piedras. Llévalo: sales sabiendo si se opera, cómo sería por
-        laparoscopía{' '}
-        <Confirmar>y cuánto cuesta todo.</Confirmar>
+        Si tu ultrasonido dice colecistitis, colelitiasis o litiasis vesicular, son piedras e inflamación de la vesícula. Llévalo a la
+        consulta y sales sabiendo si te tienes que operar, cómo sería y todo lo que necesitas saber.
       </>
     ),
     mensaje: `${MENSAJE} Ya me dijeron que tengo piedras en la vesícula.`,
@@ -135,7 +134,7 @@ const OPCIONES: OpcionMolestia[] = [
   {
     id: 'espalda',
     etiqueta: 'Me duele debajo de la costilla o en la espalda',
-    texto: <Confirmar>Ese dolor puede venir de la vesícula o de otra cosa: por eso se revisa con estudios antes de decidir.</Confirmar>,
+    texto: 'Ese dolor puede venir de la vesícula o de otros órganos: por eso hay que hacer estudios y revisarlos antes de cualquier decisión.',
     mensaje: `${MENSAJE} Me duele debajo de la costilla y en la espalda.`,
   },
   {
@@ -143,7 +142,7 @@ const OPCIONES: OpcionMolestia[] = [
     etiqueta: 'Ya no sé qué comer',
     texto: (
       <>
-        <Confirmar>La dieta calma, pero no quita las piedras.</Confirmar> En tu valoración ves si operarte te deja volver a comer
+        La dieta calma, pero no quita las piedras. En tu valoración ves si operarte te deja volver a comer
         tranquilo.
       </>
     ),
@@ -157,8 +156,8 @@ const FALLAS = [
     t: 'Los remedios',
     d: (
       <>
-        Mucha gente pregunta si con un tratamiento naturista se evita la operación.{' '}
-        <Confirmar>Te pueden calmar un rato; las piedras no se van.</Confirmar>
+        Mucha gente pregunta si con un tratamiento naturista se evita la operación. El Dr. Parra no lo recomienda: puede traer
+        complicaciones al expulsar las piedras, y tu vesícula sigue enferma.
       </>
     ),
   },
@@ -172,7 +171,7 @@ const SOLUCION = [
     t: 'Opera por laparoscopía',
     d: (
       <>
-        Por heridas de menos de 1.5 cm. <Confirmar>La recuperación suele ser más rápida que en la cirugía abierta.</Confirmar>
+        Por heridas de menos de 1.5 cm. La recuperación suele ser más rápida que en la cirugía abierta.
       </>
     ),
   },
@@ -183,33 +182,33 @@ const SOLUCION = [
 const FAQ: { q: string; a: React.ReactNode }[] = [
   {
     q: 'Mi ultrasonido dice «litiasis vesicular», ¿qué es?',
-    a: 'Es el nombre médico de las piedras en la vesícula; también les dicen litos. Y cuando la vesícula se inflama, se llama colecistitis.',
+    a: 'Es el nombre médico de las piedras en la vesícula; también se le dice colelitiasis o litos. Y cuando la vesícula se inflama, se llama colecistitis.',
   },
   {
     q: '¿Se pueden quitar las piedras sin operación?',
     a: (
-      <Confirmar>
-        La dieta y los remedios pueden calmar el dolor un tiempo, pero no quitan las piedras. En tu valoración el Dr. Parra revisa tu
-        caso y te dice qué te conviene.
-      </Confirmar>
+      <>
+        <strong className="text-[var(--tinta)]">No.</strong> La dieta y los remedios pueden calmar el dolor un tiempo, pero no quitan las
+        piedras. En tu valoración el Dr. Parra revisa tu caso y te dice qué te conviene.
+      </>
     ),
   },
   {
     q: 'Tengo una piedra pero no me duele, ¿me tengo que operar?',
-    a: <Confirmar>Depende de tu caso: del tamaño, de tus síntomas y de tus estudios. Eso se decide en consulta, no por internet.</Confirmar>,
+    a: 'Depende de tu caso: del tamaño, de tus síntomas y de tus estudios. Eso se decide en consulta, no por internet.',
   },
-  { q: '¿Cuánto cuesta la cirugía?', a: <Confirmar>Depende de tu caso. En tu valoración te damos el presupuesto completo, sin sorpresas.</Confirmar> },
-  { q: '¿Dónde me operan?', a: <Confirmar>[Pendiente: en Tepic o en el Hospital CMQ Riviera Nayarit, en Bucerías.]</Confirmar> },
+  { q: '¿Cuánto cuesta la cirugía?', a: 'Depende de tu caso. En tu valoración te damos el presupuesto completo, sin sorpresas.' },
+  { q: '¿Dónde me operan?', a: 'En Tepic o en Puerto Vallarta.' },
   {
     q: '¿Cuándo puedo volver a trabajar?',
     a: (
-      <Confirmar>
-        Por laparoscopía la recuperación suele ser más rápida que con cirugía abierta. El Dr. Parra te dice los días exactos según el
-        trabajo que haces.
-      </Confirmar>
+      <>
+        Por laparoscopía la recuperación es más rápida. El tiempo exacto para volver a trabajar depende de cada persona y de otros
+        factores: el Dr. Parra te lo dice en tu caso.
+      </>
     ),
   },
-  { q: '¿Voy a poder comer de todo después?', a: <Confirmar>En tus consultas de seguimiento el Dr. Parra te dice cómo ir regresando a tu comida normal.</Confirmar> },
+  { q: '¿Voy a poder comer de todo después?', a: 'Sí, con el tiempo. Aun así, siempre se recomienda llevar una dieta balanceada.' },
   { q: '¿Y si después me sigue doliendo?', a: 'Le escribes a quien te operó. El seguimiento lo hace el mismo Dr. Parra.' },
 ];
 
@@ -331,11 +330,12 @@ export default function CirugiaDeVesiculaPage() {
             </Aparecer>
             <Aparecer retraso={120} className="space-y-4 text-slate-200">
               <p>
-                Cuidarte ayuda a que duela menos. <Confirmar>Pero las piedras siguen ahí.</Confirmar>
+                Cuidarte ayuda a que duela menos. Pero las piedras siguen ahí.
               </p>
               <p>Por eso tantas personas viven años «a dieta» esperando el siguiente cólico.</p>
               <p className="border-l-4 border-[#7FD3E0] pl-4 text-[19px] font-semibold leading-snug text-white">
-                <Confirmar>Cuando ya te dijeron que tienes piedras y te duelen, lo que las quita es la cirugía de vesícula.</Confirmar>
+                Cuando ya te dijeron que tienes piedras y te duelen, el único tratamiento definitivo es la cirugía de vesícula (colecistectomía
+                laparoscópica).
               </p>
             </Aparecer>
           </div>
@@ -445,7 +445,8 @@ export default function CirugiaDeVesiculaPage() {
                   t: 'De regreso a tu rutina',
                   d: (
                     <>
-                      Regresas a tu trabajo y a lo tuyo. <Confirmar>Los días exactos te los da según lo que haces.</Confirmar>
+                      Regresas a tu trabajo y a lo tuyo. Los días exactos te los da según lo que haces, pero en unos 7 días la mayoría de las personas
+                      ya está como si nada.
                     </>
                   ),
                 },
@@ -510,9 +511,9 @@ export default function CirugiaDeVesiculaPage() {
                 <H2 claro>En tu valoración sales sabiendo qué hacer con tu vesícula</H2>
                 <ol className="mt-7 space-y-4">
                   {[
-                    <Confirmar key="a">Revisa tus estudios. Si todavía no tienes ultrasonido, te dice cuál hacerte.</Confirmar>,
+                    <span key="a">Revisa tus estudios. Si todavía te falta alguno, ahí te dice cuál necesitas.</span>,
                     <span key="b">Te explica si tu vesícula se tiene que operar y por qué.</span>,
-                    <Confirmar key="c">Si sí, te dice cómo sería la cirugía, dónde y cuánto cuesta todo.</Confirmar>,
+                    <span key="c">Si sí, te dice cómo sería la cirugía, dónde y cuánto cuesta todo.</span>,
                   ].map((it, i) => (
                     <li key={i} className="flex gap-4">
                       <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white text-[15px] font-extrabold text-[var(--tinta)]">
@@ -558,7 +559,8 @@ export default function CirugiaDeVesiculaPage() {
             <div className="rounded-2xl border-2 border-[var(--acento)] p-6 md:p-10">
               <H2 className="mt-0">Si no te tienes que operar, te lo decimos</H2>
               <p className="mt-4 text-[var(--suave)]">
-                <Confirmar>No todas las piedras se operan. Si en tu caso no hace falta, el Dr. Parra te lo dice y te explica cómo cuidarte.</Confirmar>
+                No todas las piedras se operan de urgencia. Si en tu caso no hace falta, el Dr. Parra te lo dice y te explica cómo y cuándo sería
+                lo ideal.
               </p>
               <p className="mt-3 text-[var(--suave)]">Lo que sí no conviene es seguir esperando el siguiente cólico sin saber qué tienes.</p>
             </div>
@@ -576,8 +578,7 @@ export default function CirugiaDeVesiculaPage() {
               {[
                 'Tocas el botón y se abre WhatsApp con tu mensaje ya escrito.',
                 <span key="2">
-                  Te contesta el equipo del Dr. Parra y te da fecha en Tepic o en Puerto Vallarta.{' '}
-                  <Confirmar>[Pendiente: quién contesta y en qué horario.]</Confirmar>
+                  Te contesta el mismo Dr. Parra, por mensaje o llamada al 311 105 0399, y te da fecha en Tepic o en Puerto Vallarta.
                 </span>,
                 'Llegas a tu consulta con tus estudios, si los tienes.',
                 'Sales sabiendo si te tienes que operar, cómo y cuándo.',

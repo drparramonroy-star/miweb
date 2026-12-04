@@ -118,13 +118,13 @@ const OPCIONES: OpcionMolestia[] = [
   {
     id: 'reflujo',
     etiqueta: 'Reflujo o ardor que no se quita',
-    texto: <Confirmar>Si la pastilla ya no te hace, hay que revisar si hay una hernia hiatal detrás.</Confirmar>,
+    texto: 'Si la pastilla ya no te hace efecto, hay que revisar si hay una hernia hiatal u otra enfermedad.',
     mensaje: `${MENSAJE} Tengo reflujo o ardor que no se quita.`,
   },
   {
     id: 'dolor',
     etiqueta: 'Dolor en la boca del estómago',
-    texto: <Confirmar>Puede venir del estómago o de la vesícula: por eso se revisa con estudios antes de decidir.</Confirmar>,
+    texto: 'Puede venir de varios órganos, como la vesícula, el estómago o el colon: hace falta una valoración y, según tu caso, estudios.',
     mensaje: `${MENSAJE} Me duele la boca del estómago.`,
   },
   {
@@ -136,7 +136,7 @@ const OPCIONES: OpcionMolestia[] = [
   {
     id: 'hiatal',
     etiqueta: 'Ya me dijeron que tengo hernia hiatal',
-    texto: <Confirmar>Te dice si se controla con tratamiento o si conviene la cirugía antirreflujo.</Confirmar>,
+    texto: 'Te dice si se controla con tratamiento o si conviene la cirugía antirreflujo.',
     mensaje: `${MENSAJE} Ya me dijeron que tengo hernia hiatal.`,
   },
 ];
@@ -153,12 +153,12 @@ const SOLUCION = [
     t: 'Busca la causa',
     d: (
       <>
-        Te escucha y revisa tus estudios. <Confirmar>Si hace falta, te pide un ultrasonido.</Confirmar>
+        Te escucha y te revisa. Según tus síntomas, te dice qué hacer o qué tomar.
       </>
     ),
   },
-  { t: 'Si se opera, te opera él', d: <Confirmar>Vesícula o hernia hiatal, por laparoscopía.</Confirmar> },
-  { t: 'Si no se opera, te lo dice', d: <Confirmar>Y te explica qué hacer.</Confirmar> },
+  { t: 'Si se opera, te opera él', d: 'Vesícula o hernia hiatal, por laparoscopía.' },
+  { t: 'Si no se opera, te lo dice', d: 'Y te explica qué hacer.' },
   { t: 'Te sigue él mismo', d: 'El médico que te valoró es el que te ve en tus consultas de seguimiento.' },
 ];
 
@@ -168,18 +168,10 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     a: 'Ir con un cirujano no quiere decir que te vayan a operar. El Dr. Parra busca la causa de tu malestar; la cirugía es solo si de verdad hace falta. Y si hace falta, ya estás con quien te puede operar.',
   },
   {
-    q: '¿Hace endoscopia o colonoscopia?',
-    a: (
-      <>
-        No. <Confirmar>Si en tu caso hace falta una, te dice dónde hacértela.</Confirmar>
-      </>
-    ),
-  },
-  {
     q: '¿El dolor de estómago puede ser la vesícula?',
     a: (
       <>
-        <Confirmar>Puede ser. Por eso en tu consulta se revisa con estudios, y si es la vesícula, te dice si se opera.</Confirmar>{' '}
+        Puede ser. Por eso en tu consulta se revisa con estudios, y si es la vesícula, te dice si se opera.{' '}
         <a href="/cirugia-de-vesicula" className="font-bold text-[var(--acento)] underline underline-offset-4">
           Más sobre la cirugía de vesícula
         </a>
@@ -189,30 +181,25 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   {
     q: '¿La hernia hiatal se cura o es de por vida?',
     a: (
-      <Confirmar>
-        Depende de tu caso. Hay hernias que se controlan con tratamiento y otras que se corrigen con cirugía. Eso se decide en consulta.
-      </Confirmar>
+      'Depende de tu caso. Hay hernias que se controlan con tratamiento y otras que se corrigen con cirugía. Eso se decide en consulta.'
     ),
   },
   {
     q: '¿Me voy a quedar con la pastilla toda la vida?',
-    a: <Confirmar>Depende de qué cause tu reflujo. En tu consulta el Dr. Parra te dice si hay forma de dejarla.</Confirmar>,
+    a: 'Depende de qué cause tu reflujo. En tu consulta el Dr. Parra te dice si hay forma de dejarla.',
   },
   {
     q: '¿Cuándo tengo que ir a urgencias?',
     a: (
-      <Confirmar>
-        Si vomitas sangre, tus evacuaciones salen negras o el dolor es muy fuerte y no se quita, no esperes a la consulta: ve a urgencias.
-      </Confirmar>
+      'Si vomitas sangre, tus evacuaciones salen negras o el dolor es muy fuerte y no se quita, no esperes a la consulta: ve a urgencias.'
     ),
   },
-  { q: '¿Cuánto cuesta la consulta?', a: <Confirmar>[Pendiente: precio de la consulta.]</Confirmar> },
   {
     q: '¿Dónde me atienden?',
     a: (
       <>
-        Consulta en Tepic (Paseo de la Loma 407) y en Puerto Vallarta (Hospital CMQ Premiere). Si te tienes que operar:{' '}
-        <Confirmar>[Pendiente: en Tepic o en el Hospital CMQ Riviera Nayarit, en Bucerías.]</Confirmar>
+        Consulta en Tepic (Paseo de la Loma 407) y en Puerto Vallarta (Hospital CMQ Premiere). Si te tienes que operar: en
+        Tepic, Bucerías o Puerto Vallarta.
       </>
     ),
   },
@@ -335,8 +322,7 @@ export default function EspecialistaAparatoDigestivoPage() {
             </Aparecer>
             <Aparecer retraso={120} className="space-y-4 text-slate-200">
               <p>
-                El omeprazol y la dieta bajan el ardor.{' '}
-                <Confirmar>Pero si lo que lo causa es una hernia hiatal o tu vesícula, la molestia regresa.</Confirmar>
+                El omeprazol y la dieta bajan el ardor. Pero si lo que lo causa es una hernia hiatal o tu vesícula, la molestia regresa.
               </p>
               <p>Por eso hay quien pasa años cambiando de pastilla.</p>
               <p className="border-l-4 border-[#7FD3E0] pl-4 text-[19px] font-semibold leading-snug text-white">
@@ -369,10 +355,10 @@ export default function EspecialistaAparatoDigestivoPage() {
               <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-[var(--acento)]">Lo que suele haber detrás</p>
               <p className="mt-4 text-[var(--texto)]">
                 Muchas veces es una <strong className="text-[var(--tinta)]">hernia hiatal</strong>:{' '}
-                <Confirmar>parte del estómago se sube por arriba del diafragma y el ácido regresa.</Confirmar>
+                parte del estómago se sube por arriba del diafragma y el ácido regresa.
               </p>
               <p className="mt-4 text-[var(--texto)]">
-                <Confirmar>Cuando la pastilla ya no alcanza, la hernia hiatal se puede corregir con cirugía antirreflujo por laparoscopía.</Confirmar>
+                Cuando la pastilla ya no alcanza, la hernia hiatal se puede corregir con cirugía antirreflujo por laparoscopía.
               </p>
               <p className="mt-4 text-[var(--texto)]">
                 Si ya te dijeron que tienes hernia hiatal, en tu consulta el Dr. Parra te dice si se opera o no, y por qué.
@@ -481,9 +467,9 @@ export default function EspecialistaAparatoDigestivoPage() {
             <ul className="mt-10 grid gap-4 sm:grid-cols-2">
               {[
                 { t: 'Comes tranquilo', d: 'Sin que te arda ni te pese.' },
-                { t: 'Duermes de corrido', d: <Confirmar>Sin despertar con ardor.</Confirmar> },
+                { t: 'Duermes de corrido', d: 'Sin despertar con ardor ni tener que dormir con más almohadas o con la cama inclinada.' },
                 { t: 'Sin la duda', d: 'Dejas de vivir pensando si es algo grave.' },
-                { t: 'Menos pastilla', d: <Confirmar>Si se opera, dejas de depender de la pastilla.</Confirmar> },
+                { t: 'Menos pastilla', d: 'Si se opera, dejas de depender de la pastilla.' },
               ].map((b, i) => (
                 <li key={b.t}>
                   <Aparecer retraso={i * 70} className="flex h-full gap-4 rounded-2xl border border-[var(--linea)] p-5 md:p-7">
@@ -545,10 +531,10 @@ export default function EspecialistaAparatoDigestivoPage() {
                 <ol className="mt-7 space-y-4">
                   {[
                     <span key="a">
-                      Te escucha y revisa tus estudios. <Confirmar>Si hace falta, te pide un ultrasonido.</Confirmar>
+                      Te escucha, te revisa y ve tus estudios, si los tienes.
                     </span>,
                     <span key="b">Te explica qué causa tu malestar y qué hacer.</span>,
-                    <Confirmar key="c">Si es algo que se opera (vesícula, hernia hiatal), te dice cómo sería, dónde y cuánto cuesta todo.</Confirmar>,
+                    <span key="c">Si es algo que se opera (vesícula, hernia hiatal), te dice cómo sería, dónde y cuánto cuesta todo.</span>,
                   ].map((it, i) => (
                     <li key={i} className="flex gap-4">
                       <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white text-[15px] font-extrabold text-[var(--tinta)]">
@@ -594,8 +580,8 @@ export default function EspecialistaAparatoDigestivoPage() {
             <div className="rounded-2xl border-2 border-[var(--acento)] p-6 md:p-10">
               <H2 className="mt-0">Si no necesitas cirugía, te lo decimos</H2>
               <p className="mt-4 text-[var(--suave)]">
-                Ir con un cirujano no quiere decir que te vayan a operar.{' '}
-                <Confirmar>Si tu caso no se opera, el Dr. Parra te lo dice y te explica qué hacer.</Confirmar>
+                Ir con un cirujano no quiere decir que te vayan a operar. Si tu caso no se opera, el Dr. Parra te lo dice y te explica qué
+                hacer.
               </p>
               <p className="mt-3 text-[var(--suave)]">Lo que no conviene es seguir cambiando de pastilla sin saber qué tienes.</p>
             </div>
@@ -613,8 +599,8 @@ export default function EspecialistaAparatoDigestivoPage() {
               {[
                 'Tocas el botón y se abre WhatsApp con tu mensaje ya escrito.',
                 <span key="2">
-                  Te contesta el equipo del Dr. Parra y te da fecha en Tepic o en Puerto Vallarta.{' '}
-                  <Confirmar>[Pendiente: quién contesta y en qué horario.]</Confirmar>
+                  Te contesta el mismo Dr. Parra, por mensaje o llamada al 311 105 0399, en cualquier momento, y te da fecha en Tepic o en
+                  Puerto Vallarta.
                 </span>,
                 'Llegas a tu consulta con tus estudios y la lista de lo que has tomado, si la tienes.',
                 'Sales sabiendo qué tienes y qué hacer.',

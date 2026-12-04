@@ -584,8 +584,7 @@ export default function CirugiaDeHerniaPage() {
               {[
                 'Tocas el botón y se abre WhatsApp con tu mensaje ya escrito.',
                 <span key="2">
-                  Te contesta el equipo del Dr. Parra y te da fecha en Tepic o en Puerto Vallarta.{' '}
-                  <Confirmar>[Pendiente: quién contesta y en qué horario.]</Confirmar>
+                  Te contesta el mismo Dr. Parra, por mensaje o llamada al 311 105 0399, y te da fecha en Tepic o en Puerto Vallarta.
                 </span>,
                 'Llegas a tu consulta con tus estudios, si los tienes.',
                 'Sales sabiendo si te tienes que operar, cómo y cuándo.',
