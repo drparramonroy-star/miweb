@@ -12,7 +12,6 @@ import { ProcessSection } from '../../../components/sections/ProcessSection';
 import { TestimonialsSection } from '../../../components/sections/TestimonialsSection';
 import { FaqSection } from '../../../components/sections/FaqSection';
 import { FinalCtaSection } from '../../../components/sections/FinalCtaSection';
-import { FloatingWhatsAppButton } from '../../../components/common/FloatingWhatsAppButton';
 import { BmiCalculatorSection } from '../../../components/sections/BmiCalculatorSection';
 // IMPORTANTE: Nueva sección de Reels
 import { ReelsSection } from '../../../components/sections/ReelsSection';
@@ -201,13 +200,6 @@ export default function HomePage() {
         ctaLabel="Hablar con un especialista"
         ctaPhone={SITE_CONFIG.phone}
         ctaMessage={SITE_CONFIG.defaultMessage}
-      />
-
-      {/* 10. FLOATING BUTTON */}
-      <FloatingWhatsAppButton 
-        phone={SITE_CONFIG.phone}
-        message={SITE_CONFIG.defaultMessage}
-        label="¿Dudas? Escríbenos"
       />
     </main>
   );

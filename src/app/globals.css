@@ -34,3 +34,11 @@ body {
   scrollbar-width: none;
   scroll-behavior: smooth;
 }
+/* Páginas de servicio: entrada de tarjetas del comparador */
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[entrar"] { animation: none !important; }
+}

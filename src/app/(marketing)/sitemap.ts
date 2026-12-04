@@ -15,5 +15,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.8,
     },
+    {
+      url: `${SITE_CONFIG.url}/cirugia-de-vesicula`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    // /cirugia-de-hernia entra cuando se publique (PUBLICADA en su página).
+    {
+      url: `${SITE_CONFIG.url}/especialista-aparato-digestivo`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
   ];
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import { Metadata } from 'next';
 import { Navbar } from '../../../components/common/Navbar';
 import { Footer } from '../../../components/common/Footer';
+import { FloatingWhatsAppButton } from '../../../components/common/FloatingWhatsAppButton';
 import { SITE_CONFIG } from '../../../content/config';
 import { getMedicalBusinessSchema, getFaqSchema } from '../../../lib/seo/jsonld';
 
@@ -46,6 +47,8 @@ export default function MarketingLayout({
       <Navbar />
       <main className="flex-grow">{children}</main>
       <Footer />
+      {/* Flotante en todo el sitio; se esconde cuando hay otro botón de WhatsApp a la vista */}
+      <FloatingWhatsAppButton phone={SITE_CONFIG.phone} message={SITE_CONFIG.defaultMessage} label="¿Dudas? Escríbenos" />
     </div>
   );
 }
