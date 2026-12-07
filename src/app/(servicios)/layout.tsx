@@ -1,19 +1,33 @@
 import React from 'react';
-import '@fontsource-variable/manrope';
+import localFont from 'next/font/local';
 import { SITE_CONFIG } from '../../../content/config';
 import { getMedicalBusinessSchema } from '../../../lib/seo/jsonld';
 
 /*
  * Molde de las páginas de servicio (vesícula, hernia, aparato digestivo).
  * Sin el menú del sitio: quien llega de un anuncio no se distrae.
- * Tipografía: Manrope variable, alojada en el propio sitio (@fontsource-variable/manrope, woff2):
- * sin pedirla a Google Fonts. (next/font/google truena con Turbopack en Next 16.1.6.)
+ * Tipografía: Manrope variable, alojada en el propio sitio (./fuentes, solo latín: cubre el español).
+ * Se precarga y va con font-display: optional, así el texto NUNCA brinca (CLS): si la fuente no
+ * llega en los primeros ~100 ms, esa visita se queda con la letra del sistema y la siguiente ya la
+ * trae de caché. Con «swap» el diseño se movía al llegar Manrope (CLS 0.24 en PageSpeed, 7-dic-2026):
+ * la letra de respaldo de Arial no existe en Android ni en Linux. Sin Google Fonts: next/font/google
+ * truena con Turbopack en Next 16.1.6.
  */
+
+const manrope = localFont({
+  src: './fuentes/manrope-latin.woff2',
+  weight: '200 800',
+  style: 'normal',
+  display: 'optional',
+  preload: true,
+  adjustFontFallback: 'Arial',
+  variable: '--font-manrope',
+});
 
 export default function ServiciosLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className={`min-h-screen bg-white font-[family-name:var(--font-cuerpo)] text-[var(--texto)] antialiased`}
+      className={`${manrope.variable} min-h-screen bg-white font-[family-name:var(--font-cuerpo)] text-[var(--texto)] antialiased`}
       style={
         {
           '--tinta': '#0E2433',
@@ -24,8 +38,8 @@ export default function ServiciosLayout({ children }: { children: React.ReactNod
           '--acento': '#0B7C8E',
           '--acento-fuerte': '#086675',
           '--acento-suave': '#E3F3F5',
-          '--font-titulo': "'Manrope Variable', ui-sans-serif, system-ui, sans-serif",
-          '--font-cuerpo': "'Manrope Variable', ui-sans-serif, system-ui, sans-serif",
+          '--font-titulo': 'var(--font-manrope), ui-sans-serif, system-ui, sans-serif',
+          '--font-cuerpo': 'var(--font-manrope), ui-sans-serif, system-ui, sans-serif',
         } as React.CSSProperties
       }
     >
