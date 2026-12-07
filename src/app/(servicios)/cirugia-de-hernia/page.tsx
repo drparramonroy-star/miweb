@@ -16,11 +16,10 @@ import { Enfasis, MomentosDolor, Pensamiento } from '../../../../components/serv
  * MOSTRAR_PENDIENTES marca en amarillo lo que el Dr. Parra tiene que confirmar.
  * Antes de publicar: false, y se borra lo que no confirme.
  */
-const MOSTRAR_PENDIENTES = true;
+const MOSTRAR_PENDIENTES = false;
 
-/* Hernia sale después (falta que el Dr. Parra confirme lo amarillo). Mientras sea false, en el sitio
- * da 404 y no se indexa; la copia de revisión la enciende al desplegar (preparar.py). */
-const PUBLICADA = false;
+/* Revisada por el Dr. Parra el 7-dic-2026 (25 de 25 frases). Si se vuelve false, la página da 404 y no se indexa. */
+const PUBLICADA = true;
 
 const TEL = SITE_CONFIG.phone;
 const MENSAJE = 'Hola, Dr. Parra. Vi su anuncio y quiero una valoración por una hernia.';
@@ -125,7 +124,7 @@ const OPCIONES: OpcionMolestia[] = [
     etiqueta: 'Tengo una bolita en la ingle',
     texto: (
       <>
-        <Confirmar>Suele ser una hernia inguinal.</Confirmar> En tu valoración te dice qué tipo es, si se opera y cuándo conviene.
+        Suele ser una hernia inguinal. En tu valoración te dice qué tipo es, si se opera y cuándo conviene.
       </>
     ),
     mensaje: `${MENSAJE} Tengo una bolita en la ingle.`,
@@ -135,7 +134,7 @@ const OPCIONES: OpcionMolestia[] = [
     etiqueta: 'Tengo una bolita en el ombligo',
     texto: (
       <>
-        <Confirmar>Suele ser una hernia umbilical.</Confirmar> En tu valoración te dice qué tipo es, si se opera y cuándo conviene.
+        Suele ser una hernia umbilical. En tu valoración te dice qué tipo es, si se opera y cuándo conviene.
       </>
     ),
     mensaje: `${MENSAJE} Tengo una bolita en el ombligo.`,
@@ -143,7 +142,7 @@ const OPCIONES: OpcionMolestia[] = [
   {
     id: 'cargar',
     etiqueta: 'Me duele al cargar o hacer fuerza',
-    texto: <Confirmar>Te dice qué cuidar mientras tanto y cuándo conviene operarte para volver a cargar sin miedo.</Confirmar>,
+    texto: 'Te dice qué cuidar mientras tanto y cuándo conviene operarte para volver a cargar sin miedo.',
     mensaje: `${MENSAJE} Me duele al cargar o hacer fuerza.`,
   },
   {
@@ -151,7 +150,7 @@ const OPCIONES: OpcionMolestia[] = [
     etiqueta: 'Ya me dijeron que es hernia',
     texto: (
       <>
-        Lleva tus estudios si los tienes. Sales sabiendo cómo sería la cirugía, dónde <Confirmar>y cuánto cuesta.</Confirmar>
+        Lleva tus estudios si los tienes. Sales sabiendo cómo sería la cirugía, dónde y cuánto cuesta.
       </>
     ),
     mensaje: `${MENSAJE} Ya me dijeron que es hernia.`,
@@ -163,12 +162,12 @@ const FALLAS = [
     t: 'Esperar y aguantar',
     d: (
       <>
-        La hernia no se va. <Confirmar>Con el tiempo puede crecer.</Confirmar>
+        La hernia no se va. Con el tiempo puede crecer.
       </>
     ),
   },
-  { t: 'La faja', d: <Confirmar>Te sostiene mientras la traes puesta; no cierra la hernia.</Confirmar> },
-  { t: 'La cirugía abierta', d: <Confirmar>Una herida más grande y más tiempo sin poder cargar.</Confirmar> },
+  { t: 'La faja', d: 'Te sostiene mientras la traes puesta; no cierra la hernia.' },
+  { t: 'La cirugía abierta', d: 'Es una buena opción, pero por laparoscopía la recuperación suele ser mejor.' },
   { t: 'Que nadie te siga después', d: 'Si sientes una punzada o un bulto, ya no sabes a quién preguntarle.' },
 ];
 
@@ -178,7 +177,7 @@ const SOLUCION = [
     t: 'Opera por laparoscopía',
     d: (
       <>
-        <Confirmar>Por heridas de menos de 1.5 cm. La recuperación suele ser más rápida que en la cirugía abierta.</Confirmar>
+        Por una herida de 1.5 cm y dos de 0.6 cm. La recuperación suele ser más rápida que en la cirugía abierta.
       </>
     ),
   },
@@ -189,34 +188,34 @@ const SOLUCION = [
 const FAQ: { q: string; a: React.ReactNode }[] = [
   {
     q: 'Si la acomodo o uso faja, ¿se quita?',
-    a: <Confirmar>No. Te ayuda a aguantar, pero la hernia sigue ahí. En tu valoración el Dr. Parra te dice qué te conviene.</Confirmar>,
+    a: 'No. Te ayuda a aguantar, pero la hernia sigue ahí. En tu valoración el Dr. Parra te dice qué te conviene.',
   },
   {
     q: 'No me duele, ¿me tengo que operar?',
     a: (
-      <Confirmar>
+      <>
         Depende del tipo y del tamaño de tu hernia, y de lo que haces todos los días. Eso se decide en consulta, no por internet.
-      </Confirmar>
+      </>
     ),
   },
   {
     q: '¿Cuándo tengo que ir a urgencias?',
-    a: <Confirmar>Si la bolita se pone dura, te duele mucho y ya no se mete, no esperes a la consulta: ve a urgencias.</Confirmar>,
+    a: 'Si la bolita se pone dura, te duele mucho y ya no se mete, no esperes a la consulta: ve a urgencias.',
   },
-  { q: '¿Me ponen malla?', a: <Confirmar>[Pendiente: si usa malla y en qué casos.]</Confirmar> },
-  { q: '¿Es con anestesia general?', a: <Confirmar>[Pendiente: qué anestesia usa.]</Confirmar> },
-  { q: '¿Me voy a mi casa el mismo día?', a: <Confirmar>[Pendiente: si sales el mismo día o te quedas una noche.]</Confirmar> },
+  { q: '¿Me ponen malla?', a: 'En la hernia inguinal, sí: siempre va con malla. En la umbilical depende del tamaño y de otros factores.' },
+  { q: '¿Es con anestesia general?', a: 'No: es con anestesia regional.' },
+  { q: '¿Me voy a mi casa el mismo día?', a: 'En la mayoría de los casos, sí. Hay pocas excepciones en las que te quedas una noche en el hospital.' },
   {
     q: '¿Cuándo puedo volver a trabajar y a cargar?',
     a: (
-      <Confirmar>
+      <>
         Por laparoscopía la recuperación suele ser más rápida que con cirugía abierta. El Dr. Parra te dice los días exactos según el
         trabajo que haces y lo que cargas.
-      </Confirmar>
+      </>
     ),
   },
-  { q: '¿Cuánto cuesta la cirugía?', a: <Confirmar>Depende de tu caso. En tu valoración te damos el presupuesto completo, sin sorpresas.</Confirmar> },
-  { q: '¿Dónde me operan?', a: <Confirmar>[Pendiente: en Tepic o en el Hospital CMQ Riviera Nayarit, en Bucerías.]</Confirmar> },
+  { q: '¿Cuánto cuesta la cirugía?', a: 'Depende de tu caso. En tu valoración te damos el presupuesto completo, sin sorpresas.' },
+  { q: '¿Dónde me operan?', a: 'En Tepic o en el área de Puerto Vallarta.' },
   { q: '¿Y si después siento molestias o un bulto?', a: 'Le escribes a quien te operó. El seguimiento lo hace el mismo Dr. Parra.' },
 ];
 
@@ -276,7 +275,7 @@ export default function CirugiaDeHerniaPage() {
 
           <ul className={`${ANCHO} mt-10 grid gap-3 sm:grid-cols-3`}>
             {[
-              <Confirmar key="a">Por laparoscopía: heridas de menos de 1.5 cm</Confirmar>,
+              'Por laparoscopía: una herida de 1.5 cm y dos de 0.6 cm',
               'El mismo cirujano te valora, opera y da seguimiento',
               'Consulta en Tepic y Puerto Vallarta',
             ].map((t, i) => (
@@ -342,11 +341,11 @@ export default function CirugiaDeHerniaPage() {
             </Aparecer>
             <Aparecer retraso={120} className="space-y-4 text-slate-200">
               <p>
-                La faja y meterla con la mano te ayudan a aguantar. <Confirmar>Pero la hernia sigue ahí.</Confirmar>
+                La faja y meterla con la mano te ayudan a aguantar. Pero la hernia sigue ahí.
               </p>
               <p>Por eso tanta gente pasa años acomodándola y cuidándose al cargar, esperando a que se quite.</p>
               <p className="border-l-4 border-[#7FD3E0] pl-4 text-[19px] font-semibold leading-snug text-white">
-                <Confirmar>Una hernia no se cierra sola: lo que la arregla es la cirugía.</Confirmar>
+                Una hernia no se cierra sola: lo que la arregla es la cirugía.
               </p>
             </Aparecer>
           </div>
@@ -451,12 +450,12 @@ export default function CirugiaDeHerniaPage() {
             <ul className="mt-10 grid gap-4 sm:grid-cols-2">
               {[
                 { t: 'Vuelves a cargar tranquilo', d: 'Cargas y te agachas sin estar pensando en la bolita.' },
-                { t: 'Sin acomodarla', d: <Confirmar>Dejas de meterla con la mano y de andar con faja.</Confirmar> },
+                { t: 'Sin acomodarla', d: 'Dejas de meterla con la mano y de andar con faja.' },
                 {
                   t: 'De regreso a tu trabajo',
                   d: (
                     <>
-                      Regresas a lo tuyo. <Confirmar>Los días para volver a cargar te los da según lo que haces.</Confirmar>
+                      Regresas a lo tuyo. Los días para volver a cargar te los da según lo que haces.
                     </>
                   ),
                 },
@@ -522,10 +521,10 @@ export default function CirugiaDeHerniaPage() {
                 <ol className="mt-7 space-y-4">
                   {[
                     <span key="a">
-                      Revisa tu hernia y te dice qué tipo es. <Confirmar>Si ya tienes un ultrasonido, llévalo.</Confirmar>
+                      Revisa tu hernia y te dice qué tipo es. Si ya tienes un ultrasonido o una tomografía, llévalo.
                     </span>,
                     <span key="b">Te explica si se tiene que operar y cuándo conviene hacerlo.</span>,
-                    <Confirmar key="c">Si sí, te dice cómo sería la cirugía, dónde y cuánto cuesta todo.</Confirmar>,
+                    <span key="c">Si sí, te dice cómo sería la cirugía, dónde y cuánto cuesta todo.</span>,
                   ].map((it, i) => (
                     <li key={i} className="flex gap-4">
                       <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white text-[15px] font-extrabold text-[var(--tinta)]">
@@ -571,9 +570,7 @@ export default function CirugiaDeHerniaPage() {
             <div className="rounded-2xl border-2 border-[var(--acento)] p-6 md:p-10">
               <H2 className="mt-0">Si tu hernia no se tiene que operar todavía, te lo decimos</H2>
               <p className="mt-4 text-[var(--suave)]">
-                <Confirmar>
-                  No todas las hernias se operan de inmediato. Si en tu caso se puede esperar, el Dr. Parra te lo dice y te explica qué cuidar.
-                </Confirmar>
+                No todas las hernias se operan de inmediato. Si en tu caso se puede esperar, el Dr. Parra te lo dice y te explica qué cuidar.
               </p>
               <p className="mt-3 text-[var(--suave)]">Lo que no conviene es seguir acomodándola sin saber qué tienes.</p>
             </div>
